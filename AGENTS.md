@@ -4,7 +4,7 @@ Guidance for anyone, human or AI agent, working in this repository. Read [`docs/
 
 ## Project state
 
-Repository rules and docs are set up. The app itself is **not scaffolded yet**: there is no `Package.swift`, no source and no tests. The commands below marked "with the scaffold" arrive in the first feature PR. See `docs/PROGRESS.md`.
+Repository rules and docs are set up. The package is scaffolded (`Package.swift`, `Nofy` shows a menu bar item with Quit, `NofyCore` holds the island style and size config, first tests pass). Features follow; see `docs/PROGRESS.md`.
 
 ## Stack
 
@@ -24,12 +24,12 @@ Run these from the repository root.
 | Task | Command |
 | --- | --- |
 | Build | `swift build` |
-| Tests | `swift test` |
-| Lint | `scripts/lint.sh` (with the scaffold) |
+| Tests | `scripts/test.sh` (plain `swift test` on a full Xcode; with the Command Line Tools only it fails to find the Swift Testing macros, BUG-001) |
+| Lint | `scripts/lint.sh` |
 | Format | `swift format --in-place --recursive Sources Tests` |
-| Build the .app | `scripts/build-app.sh` (with the scaffold) |
-| Build and launch | `scripts/run.sh` (with the scaffold) |
-| Clear caches | `scripts/clean-cache.sh` (with the scaffold) |
+| Build the .app | `scripts/build-app.sh` |
+| Build and launch | `scripts/run.sh` |
+| Clear caches | `scripts/clean-cache.sh` |
 
 CI (lint, build, test, `build-app`) and Security (secret scan) must pass before a PR merges.
 
