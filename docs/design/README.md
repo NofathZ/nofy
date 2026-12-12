@@ -15,6 +15,10 @@ Full scope: `docs/superpowers/specs/2026-12-13-nofy-v1-design.md`.
 - Island style is a setting with two options: **Floating** (default; gap above, fully round, soft shadow) and **Attached** (touches the top edge, notch-like).
 - Settings: which display, island style, expand on hover or click, hide in full-screen apps, open at login, one switch per feature.
 
+## v2 (proposed, 2026-12-13)
+
+Home page with two widgets, Focus timer, Shelf trays and the V02 bottom-dock layout (the owner's pick of ten directions): see `docs/superpowers/specs/2026-12-13-nofy-v2-ui-update.md` and the "Panel pages v2" board of the canvas above.
+
 ## Open
 
 - Idle behaviour: stay visible but slim (proposed), or hide completely when nothing is happening.
