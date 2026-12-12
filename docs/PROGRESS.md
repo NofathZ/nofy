@@ -25,6 +25,8 @@
 
 - 2026-12-13: Focus timer merged (PR #10). `feat/shelf-trays`: trays, pinning, migration of the old shelf into Inbox, tray names in Settings (no text entry in the panel because it never takes keyboard focus).
 
+- 2026-12-13: Shelf trays merged (PR #11). `feat/home-widgets`: Home tab with two widgets (Now Playing, Focus, Clipboard, Shelf), slot choice and presets in Settings, panel 560 × 220 until the dock redesign.
+
 ## Next
 
 1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.

@@ -8,6 +8,7 @@
 
 ### Added
 
+- Home page: a first tab with two widgets side by side. Choose from Now Playing, Focus, Clipboard and Shelf for each slot in Settings, or use a preset (Now Playing + Focus, Shelf + Clipboard). Click a widget's title to open its page. A widget whose feature is turned off says so. The expanded island is a little taller (220 instead of 196) to fit.
 - Shelf trays: the Shelf now has named trays (an Inbox that is always there, plus up to 11 more). Drops go into the selected tray; pin a file to keep it at the front and safe from "Clear unpinned files" and from being pushed out when a tray is full (30 files per tray). Add a tray with +, delete or clear it from its right-click menu, rename trays in Settings. Your existing shelf moves into Inbox.
 - Focus timer: a Focus tab with a countdown from 1 minute to 8 hours (15, 25 and 50 minute presets, or a custom length), Start, Pause, Resume and Reset. While it runs, the slim island shows the time left instead of the track title; when it ends the island shows "Done" for a few seconds and plays the system beep (switch the sound off in Settings). The timer keeps correct time even if the Mac sleeps.
 - Nofy appears as a menu bar item with a Quit command (first app skeleton, no island yet).

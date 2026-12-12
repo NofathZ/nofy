@@ -100,7 +100,6 @@ final class Clock {
     let (timer, clock, _) = make()
     timer.start()
     clock.advance(5000)
-    try await Task.sleep(for: .milliseconds(600))
-    #expect(timer.state == .finished)
+    #expect(await waitUntil { timer.state == .finished })
   }
 }

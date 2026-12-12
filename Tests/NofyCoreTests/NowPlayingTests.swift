@@ -140,12 +140,12 @@ func sampleInfo(
     let store = NowPlayingStore(
       provider: provider, settings: makeSettings(), interval: .milliseconds(10))
     store.start()
-    try await Task.sleep(for: .milliseconds(120))
+    #expect(await waitUntil { provider.snapshotCalls >= 3 })
     store.stop()
+    try await Task.sleep(for: .milliseconds(30))
     let calls = provider.snapshotCalls
-    #expect(calls >= 3)
-    try await Task.sleep(for: .milliseconds(60))
-    #expect(provider.snapshotCalls <= calls + 1)
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(provider.snapshotCalls == calls)
   }
 }
 

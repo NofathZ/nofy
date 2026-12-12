@@ -72,5 +72,16 @@ enum Strings {
   static func focusCustom(_ minutes: Int) -> String { "Custom: \(minutes) min" }
   static func focusTimeLeft(_ clock: String) -> String { "Time left \(clock)" }
   static let settingsFocusSound = "Play a sound when the timer ends"
+  static let tabHome = "Home"
+  static let homeWidgetOff = "Turned off in Settings"
+  static func homeOpenPage(_ name: String) -> String { "Open \(name)" }
+  static func homeShelfSummary(_ tray: String, _ count: Int) -> String {
+    count == 1 ? "\(tray): 1 file" : "\(tray): \(count) files"
+  }
+  static let settingsHome = "Home page"
+  static let settingsHomeLeft = "Left widget"
+  static let settingsHomeRight = "Right widget"
+  static let presetMusicFocus = "Now Playing + Focus"
+  static let presetShelfClipboard = "Shelf + Clipboard"
   static let noTabsEnabled = "Turn a feature on in Settings"
 }
