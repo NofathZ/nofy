@@ -1,0 +1,40 @@
+name: Security
+
+# The secret scan blocks: a leak turns the check red. Dependency updates and
+# advisories come from Dependabot (.github/dependabot.yml), since SwiftPM has
+# no audit command. Static analysis (Semgrep) is not set up yet: its Swift
+# rules are limited; revisit once there is real app code.
+
+on:
+  push:
+    branches: [master, staging]
+  pull_request:
+    branches: [master, staging]
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The pinned binary is downloaded and its checksum checked, instead of
+      # gitleaks-action, which needs a paid licence on organisation repos.
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: gitleaks (git history, values redacted)
+        run: ./gitleaks git . --config .gitleaks.toml --redact --no-banner --verbose

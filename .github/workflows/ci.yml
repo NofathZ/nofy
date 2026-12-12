@@ -1,0 +1,48 @@
+name: CI
+
+# One macOS job on purpose: macOS runner minutes count 10x against a private
+# repo's free Actions quota, so lint, build, test and packaging share one
+# machine instead of starting four.
+
+on:
+  push:
+    branches: [master, staging]
+  pull_request:
+    branches: [master, staging]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, build, test, package
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - name: Check for the Swift package
+        id: pkg
+        run: |
+          if [ -f Package.swift ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No Package.swift yet; build steps skipped."
+          fi
+      - name: Lint
+        if: steps.pkg.outputs.present == 'true'
+        run: scripts/lint.sh
+      - name: Build
+        if: steps.pkg.outputs.present == 'true'
+        run: swift build
+      - name: Unit tests
+        if: steps.pkg.outputs.present == 'true'
+        run: swift test
+      - name: Package Nofy.app
+        if: steps.pkg.outputs.present == 'true'
+        run: scripts/build-app.sh
