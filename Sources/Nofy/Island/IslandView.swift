@@ -42,13 +42,23 @@ struct IslandView: View {
     .accessibilityLabel(Strings.appName)
   }
 
-  private var idleText: String {
-    if services.settings.nowPlayingEnabled, let info = services.nowPlaying.snapshot.info,
+  @ViewBuilder
+  private var idleLabel: some View {
+    let focus = services.focus
+    if focus.justFinished {
+      Text(Strings.focusDone)
+    } else if focus.isActive {
+      TimelineView(.periodic(from: .now, by: 0.25)) { context in
+        Text(FocusFormat.clock(focus.remaining(at: context.date)))
+          .monospacedDigit()
+      }
+    } else if services.settings.nowPlayingEnabled, let info = services.nowPlaying.snapshot.info,
       info.isPlaying
     {
-      return info.title
+      Text(info.title)
+    } else {
+      Text("")
     }
-    return ""
   }
 
   private func pillShape(style: IslandStyle, radius: CGFloat) -> AnyShape {
@@ -76,7 +86,7 @@ struct IslandView: View {
       Button {
         model.clicked()
       } label: {
-        Text(idleText)
+        idleLabel
           .lineLimit(1)
           .truncationMode(.tail)
           .padding(.horizontal, 12)
@@ -136,6 +146,8 @@ struct ExpandedView: View {
       NowPlayingView(store: services.nowPlaying)
     } else if model.visibleTab == .shelf {
       ShelfView(store: services.shelf)
+    } else if model.visibleTab == .focus {
+      FocusView(timer: services.focus)
     } else if model.visibleTab == .clipboard {
       ClipboardView(store: services.clipboard)
     } else if let tab = model.visibleTab {
@@ -152,6 +164,7 @@ struct ExpandedView: View {
   private func title(for tab: IslandTab) -> String {
     switch tab {
     case .nowPlaying: Strings.tabNowPlaying
+    case .focus: Strings.tabFocus
     case .shelf: Strings.tabShelf
     case .clipboard: Strings.tabClipboard
     }

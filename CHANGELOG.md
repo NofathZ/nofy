@@ -8,6 +8,7 @@
 
 ### Added
 
+- Focus timer: a Focus tab with a countdown from 1 minute to 8 hours (15, 25 and 50 minute presets, or a custom length), Start, Pause, Resume and Reset. While it runs, the slim island shows the time left instead of the track title; when it ends the island shows "Done" for a few seconds and plays the system beep (switch the sound off in Settings). The timer keeps correct time even if the Mac sleeps.
 - Nofy appears as a menu bar item with a Quit command (first app skeleton, no island yet).
 - The island: a black pill at the top center of your main display. Hover over it (after a short delay) or click it to expand it; move away to collapse it. It has two looks, Floating (default) and Attached. The tabs are Now Playing, Shelf and Clipboard. The island does not take keyboard focus, hides in full-screen apps, and fades instead of springing when Reduce Motion is on.
 - Menu bar item: Show island.

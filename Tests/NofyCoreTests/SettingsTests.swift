@@ -21,7 +21,10 @@ import Testing
     #expect(settings.hideInFullScreen)
     #expect(!settings.openAtLogin)
     #expect(!settings.saveClipboardHistory)
-    #expect(settings.enabledTabs == [.nowPlaying, .shelf, .clipboard])
+    #expect(settings.focusEnabled)
+    #expect(settings.focusSoundEnabled)
+    #expect(settings.focusDurationSeconds == 25 * 60)
+    #expect(settings.enabledTabs == [.nowPlaying, .focus, .shelf, .clipboard])
   }
 
   @Test func changesPersist() {
@@ -33,6 +36,6 @@ import Testing
     let second = Settings(defaults: defaults)
     #expect(second.islandStyle == .attached)
     #expect(second.expandTrigger == .click)
-    #expect(second.enabledTabs == [.nowPlaying, .clipboard])
+    #expect(second.enabledTabs == [.nowPlaying, .focus, .clipboard])
   }
 }

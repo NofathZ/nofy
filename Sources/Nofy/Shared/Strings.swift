@@ -52,5 +52,15 @@ enum Strings {
   static func settingsLoginFailed(_ reason: String) -> String {
     "Could not change the login item: \(reason)"
   }
+  static let tabFocus = "Focus"
+  static let focusStart = "Start"
+  static let focusPause = "Pause"
+  static let focusResume = "Resume"
+  static let focusReset = "Reset"
+  static let focusDone = "Done"
+  static func focusMinutes(_ minutes: Int) -> String { "\(minutes) min" }
+  static func focusCustom(_ minutes: Int) -> String { "Custom: \(minutes) min" }
+  static func focusTimeLeft(_ clock: String) -> String { "Time left \(clock)" }
+  static let settingsFocusSound = "Play a sound when the timer ends"
   static let noTabsEnabled = "Turn a feature on in Settings"
 }
