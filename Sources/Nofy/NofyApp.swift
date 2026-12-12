@@ -4,21 +4,12 @@ import SwiftUI
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-  let settings: NofyCore.Settings
-  let nowPlaying: NowPlayingStore
+  let services = AppServices.live()
   private(set) var island: IslandController?
 
-  override init() {
-    let settings = NofyCore.Settings()
-    self.settings = settings
-    nowPlaying = NowPlayingStore(
-      provider: CompositeNowPlayingProvider.standard(), settings: settings)
-    super.init()
-  }
-
   func applicationDidFinishLaunching(_ notification: Notification) {
-    island = IslandController(settings: settings, nowPlaying: nowPlaying)
-    nowPlaying.start()
+    island = IslandController(services: services)
+    services.nowPlaying.start()
   }
 }
 
@@ -29,6 +20,7 @@ struct NofyApp: App {
   var body: some Scene {
     MenuBarExtra(Strings.appName, systemImage: "capsule.fill") {
       Button(Strings.showIsland) { delegate.island?.showIsland() }
+      Button(Strings.openShelf) { delegate.island?.show(.shelf) }
       Divider()
       Button(Strings.quit) { NSApplication.shared.terminate(nil) }
         .keyboardShortcut("q")

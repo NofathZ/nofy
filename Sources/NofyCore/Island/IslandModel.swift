@@ -49,6 +49,12 @@ public final class IslandModel {
     isExpanded = true
   }
 
+  public func show(_ tab: IslandTab) {
+    guard settings.isEnabled(tab) else { return }
+    selectedTab = tab
+    expand()
+  }
+
   public func collapse() {
     pending?.cancel()
     isExpanded = false
