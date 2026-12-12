@@ -15,6 +15,8 @@
 
 - 2026-12-13: Now Playing merged (PR #4). `feat/shelf`: shelf store (paths only, in UserDefaults), drop and drag-out UI, `AppServices` bundle.
 
+- 2026-12-13: Shelf merged (PR #5). `feat/clipboard`: in-memory text history, skips concealed and transient items, optional disk saving setting (`saveClipboardHistory`, default off, no switch in the UI yet).
+
 ## Next
 
 1. **Design doc** in `docs/superpowers/specs/`: drafted 2026-12-13, needs the owner's approval.

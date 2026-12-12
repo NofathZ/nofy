@@ -24,5 +24,11 @@ enum Strings {
   static let shelfOpenHint = "Opens the file. Drag to move it elsewhere."
   static func shelfRemove(_ name: String) -> String { "Remove \(name) from the shelf" }
   static let openShelf = "Open shelf"
+  static let clipboardEmpty = "Copy something and it shows up here"
+  static let clipboardClear = "Clear history"
+  static let clipboardCopied = "Copied"
+  static let clipboardNow = "now"
+  static let clipboardCopyHint = "Copies this item again"
+  static let clipboardHistory = "Clipboard history"
   static let noTabsEnabled = "Turn a feature on in Settings"
 }

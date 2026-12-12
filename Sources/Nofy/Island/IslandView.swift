@@ -133,6 +133,8 @@ struct ExpandedView: View {
       NowPlayingView(store: services.nowPlaying)
     } else if model.visibleTab == .shelf {
       ShelfView(store: services.shelf)
+    } else if model.visibleTab == .clipboard {
+      ClipboardView(store: services.clipboard)
     } else if let tab = model.visibleTab {
       Text("\(title(for: tab)): \(Strings.comingSoon)")
         .font(.system(size: 13))

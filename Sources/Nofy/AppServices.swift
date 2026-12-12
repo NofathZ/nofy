@@ -5,6 +5,7 @@ struct AppServices {
   let settings: NofyCore.Settings
   let nowPlaying: NowPlayingStore
   let shelf: ShelfStore
+  let clipboard: ClipboardStore
 
   static func live() -> AppServices {
     let settings = NofyCore.Settings()
@@ -12,7 +13,8 @@ struct AppServices {
       settings: settings,
       nowPlaying: NowPlayingStore(
         provider: CompositeNowPlayingProvider.standard(), settings: settings),
-      shelf: ShelfStore()
+      shelf: ShelfStore(),
+      clipboard: ClipboardStore(settings: settings)
     )
   }
 }
