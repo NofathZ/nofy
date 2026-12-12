@@ -29,7 +29,7 @@ struct NowPlayingView: View {
       artwork
       VStack(alignment: .leading, spacing: 8) {
         VStack(alignment: .leading, spacing: 2) {
-          Text(info.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
+          Text(info.title).font(.system(size: 17, weight: .semibold)).lineLimit(1)
           Text("\(info.artist) · \(info.source.displayName)")
             .font(.system(size: 12))
             .foregroundStyle(Color(white: 0.65))
@@ -52,7 +52,7 @@ struct NowPlayingView: View {
         }
       }
     }
-    .frame(width: 88, height: 88)
+    .frame(width: 112, height: 112)
     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     .accessibilityHidden(true)
   }

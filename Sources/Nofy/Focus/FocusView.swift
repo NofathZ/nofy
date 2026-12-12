@@ -11,7 +11,7 @@ struct FocusView: View {
           timer.justFinished
             ? Strings.focusDone : FocusFormat.clock(timer.remaining(at: context.date))
         )
-        .font(.system(size: 48, weight: .semibold).monospacedDigit())
+        .font(.system(size: 64, weight: .semibold).monospacedDigit())
         .accessibilityLabel(
           Strings.focusTimeLeft(FocusFormat.clock(timer.remaining(at: context.date))))
       }

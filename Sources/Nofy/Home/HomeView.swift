@@ -33,9 +33,9 @@ struct HomeView: View {
       }
       Spacer(minLength: 0)
     }
-    .padding(12)
+    .padding(16)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
   }
 
   @ViewBuilder

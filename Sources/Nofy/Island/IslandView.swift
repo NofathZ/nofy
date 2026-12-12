@@ -105,38 +105,64 @@ struct ExpandedView: View {
   let services: AppServices
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      HStack {
-        tabBar
-        Spacer()
-        Button(Strings.collapse) { model.collapse() }
-          .buttonStyle(.plain)
-          .font(.system(size: 12))
-          .foregroundStyle(Color(white: 0.65))
-          .accessibilityLabel(Strings.collapseIsland)
-      }
+    VStack(spacing: 10) {
       tabContent
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+      dock
     }
-    .padding(.horizontal, 20)
-    .padding(.top, 16)
-    .padding(.bottom, 16)
+    .padding(.horizontal, 22)
+    .padding(.top, 20)
+    .padding(.bottom, 13)
     .foregroundStyle(.white)
+    .overlay(alignment: .topTrailing) {
+      Button {
+        model.collapse()
+      } label: {
+        Image(systemName: "chevron.up")
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(Color(white: 0.65))
+          .frame(width: 28, height: 28)
+      }
+      .buttonStyle(.plain)
+      .padding(.top, 12)
+      .padding(.trailing, 14)
+      .accessibilityLabel(Strings.collapseIsland)
+    }
   }
 
-  private var tabBar: some View {
-    HStack(spacing: 6) {
+  private var dock: some View {
+    HStack(spacing: 14) {
       ForEach(services.settings.enabledTabs) { tab in
         let selected = model.visibleTab == tab
-        Button(title(for: tab)) { model.selectedTab = tab }
-          .buttonStyle(.plain)
-          .font(.system(size: 12))
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .background(selected ? Color(white: 0.17) : .clear, in: Capsule())
-          .foregroundStyle(selected ? Color.white : Color(white: 0.65))
-          .accessibilityAddTraits(selected ? .isSelected : [])
+        Button {
+          model.selectedTab = tab
+        } label: {
+          VStack(spacing: 3) {
+            Image(systemName: symbol(for: tab))
+              .font(.system(size: 14, weight: .medium))
+              .frame(width: 48, height: 28)
+              .background(selected ? Color.white : .clear, in: Capsule())
+              .foregroundStyle(selected ? Color.black : Color(white: 0.7))
+            Text(title(for: tab))
+              .font(.system(size: 11))
+              .foregroundStyle(selected ? Color.white : Color(white: 0.65))
+          }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title(for: tab))
+        .accessibilityAddTraits(selected ? .isSelected : [])
       }
+    }
+    .frame(maxWidth: .infinity)
+  }
+
+  private func symbol(for tab: IslandTab) -> String {
+    switch tab {
+    case .home: "house"
+    case .nowPlaying: "music.note"
+    case .focus: "timer"
+    case .shelf: "tray.full"
+    case .clipboard: "doc.on.clipboard"
     }
   }
 

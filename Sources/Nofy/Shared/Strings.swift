@@ -2,7 +2,6 @@ enum Strings {
   static let appName = "Nofy"
   static let quit = "Quit Nofy"
   static let showIsland = "Show island"
-  static let collapse = "Collapse"
   static let expandIsland = "Expand Nofy island"
   static let collapseIsland = "Collapse island"
 

@@ -13,7 +13,7 @@ Board "V02 Bottom dock" in the canvas. Content fills the whole panel and navigat
 - Expanded panel 640 × 288 pt, corner radius 32, 22 pt side padding (numbers from the mockup, to be fixed in `Sources/NofyCore/Config/`).
 - Type: 13 pt body, 12 pt secondary, 11 pt dock labels; one large timer (84 pt) on the Focus page. Cards `#1c1c1e`, 22 pt radius.
 - Pages are larger and more graphic than v1: a progress ring on Music, an 84 pt timer on Focus, a tray sidebar on Shelf, a hairline-divided list on Clipboard.
-- Every dock button has an accessibility label; the page can also be changed from the keyboard (⌘1 to ⌘5 while the panel is open).
+- Every dock button has an accessibility label (VoiceOver). Keyboard shortcuts (⌘1 to ⌘5) were dropped on 2026-12-13: the panel never becomes the key window (a rule of the app), so it cannot receive them.
 
 ## Pages (dock)
 

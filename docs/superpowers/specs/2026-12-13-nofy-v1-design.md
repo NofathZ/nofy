@@ -45,7 +45,7 @@ Which display; island style; expand on hover or click; hover delay; one switch p
 | --- | --- |
 | Idle pill, attached | 130 × 28 pt |
 | Idle pill, floating | 130 × 24 pt, 4 pt from the top edge |
-| Expanded panel | 560 × 220 pt (until the V02 dock redesign sets 640 × 288) |
+| Expanded panel | 640 × 288 pt, corner radius 32 (V02 dock design, v2 spec) |
 | Hover delay default | 300 ms |
 
 ## Privacy and permissions
