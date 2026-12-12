@@ -3,12 +3,11 @@ import SwiftUI
 
 struct IslandView: View {
   let model: IslandModel
-  let settings: NofyCore.Settings
-  let nowPlaying: NowPlayingStore
+  let services: AppServices
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
-    let style = settings.islandStyle
+    let style = services.settings.islandStyle
     let expanded = model.isExpanded
     let size = IslandGeometry.pillSize(expanded: expanded, style: style)
     let radius = IslandGeometry.cornerRadius(expanded: expanded, style: style)
@@ -23,6 +22,14 @@ struct IslandView: View {
     .clipShape(pillShape(style: style, radius: radius))
     .contentShape(pillShape(style: style, radius: radius))
     .onHover { model.hoverChanged($0) }
+    .dropDestination(for: URL.self) { urls, _ in
+      guard services.settings.shelfEnabled else { return false }
+      let added = services.shelf.add(urls)
+      model.show(.shelf)
+      return added > 0
+    } isTargeted: { targeted in
+      if targeted { model.show(.shelf) }
+    }
     .onTapGesture { model.clicked() }
     .padding(.top, IslandMetrics.topGap(for: style))
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -36,7 +43,9 @@ struct IslandView: View {
   }
 
   private var idleText: String {
-    if settings.nowPlayingEnabled, let info = nowPlaying.snapshot.info, info.isPlaying {
+    if services.settings.nowPlayingEnabled, let info = services.nowPlaying.snapshot.info,
+      info.isPlaying
+    {
       return info.title
     }
     return Strings.idleLabel
@@ -61,7 +70,7 @@ struct IslandView: View {
   @ViewBuilder
   private func content(expanded: Bool) -> some View {
     if expanded {
-      ExpandedView(model: model, settings: settings, nowPlaying: nowPlaying)
+      ExpandedView(model: model, services: services)
         .transition(.opacity)
     } else {
       Button {
@@ -80,8 +89,7 @@ struct IslandView: View {
 
 struct ExpandedView: View {
   let model: IslandModel
-  let settings: NofyCore.Settings
-  let nowPlaying: NowPlayingStore
+  let services: AppServices
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
@@ -105,7 +113,7 @@ struct ExpandedView: View {
 
   private var tabBar: some View {
     HStack(spacing: 6) {
-      ForEach(settings.enabledTabs) { tab in
+      ForEach(services.settings.enabledTabs) { tab in
         let selected = model.visibleTab == tab
         Button(title(for: tab)) { model.selectedTab = tab }
           .buttonStyle(.plain)
@@ -122,7 +130,9 @@ struct ExpandedView: View {
   @ViewBuilder
   private var tabContent: some View {
     if model.visibleTab == .nowPlaying {
-      NowPlayingView(store: nowPlaying)
+      NowPlayingView(store: services.nowPlaying)
+    } else if model.visibleTab == .shelf {
+      ShelfView(store: services.shelf)
     } else if let tab = model.visibleTab {
       Text("\(title(for: tab)): \(Strings.comingSoon)")
         .font(.system(size: 13))

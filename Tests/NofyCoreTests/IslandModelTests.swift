@@ -54,3 +54,22 @@ import Testing
     #expect(model.visibleTab == .shelf)
   }
 }
+
+@MainActor
+@Suite struct IslandModelShowTests {
+  @Test func showSelectsTheTabAndExpands() {
+    let settings = Settings(defaults: UserDefaults(suiteName: "nofy-tests-\(UUID().uuidString)")!)
+    let model = IslandModel(settings: settings)
+    model.show(.shelf)
+    #expect(model.isExpanded)
+    #expect(model.visibleTab == .shelf)
+  }
+
+  @Test func showIgnoresADisabledTab() {
+    let settings = Settings(defaults: UserDefaults(suiteName: "nofy-tests-\(UUID().uuidString)")!)
+    settings.shelfEnabled = false
+    let model = IslandModel(settings: settings)
+    model.show(.shelf)
+    #expect(!model.isExpanded)
+  }
+}

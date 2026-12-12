@@ -19,5 +19,10 @@ enum Strings {
   static let nextTrack = "Next track"
   static let play = "Play"
   static let pause = "Pause"
+  static let shelfDropHere = "Drop files here"
+  static let shelfDragOut = "Drag them out again later"
+  static let shelfOpenHint = "Opens the file. Drag to move it elsewhere."
+  static func shelfRemove(_ name: String) -> String { "Remove \(name) from the shelf" }
+  static let openShelf = "Open shelf"
   static let noTabsEnabled = "Turn a feature on in Settings"
 }
