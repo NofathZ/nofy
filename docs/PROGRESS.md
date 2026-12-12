@@ -9,6 +9,8 @@
 
 - 2026-12-13: Design doc merged (PR #1). Package scaffolded on `chore/scaffold-package`.
 
+- 2026-12-13: Scaffold merged (PR #2). `feat/floating-island`: floating or attached island, hover/click expand, `Settings` store, tabs as placeholders.
+
 ## Next
 
 1. **Design doc** in `docs/superpowers/specs/`: drafted 2026-12-13, needs the owner's approval.
