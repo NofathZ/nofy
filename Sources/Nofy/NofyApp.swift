@@ -37,7 +37,7 @@ struct NofyApp: App {
         .keyboardShortcut("q")
     }
     SwiftUI.Settings {
-      SettingsView(settings: delegate.services.settings)
+      SettingsView(settings: delegate.services.settings, shelf: delegate.services.shelf)
     }
   }
 }
