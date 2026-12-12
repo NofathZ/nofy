@@ -20,6 +20,7 @@ import Testing
     #expect(settings.displayChoice == .main)
     #expect(settings.hideInFullScreen)
     #expect(!settings.openAtLogin)
+    #expect(!settings.saveClipboardHistory)
     #expect(settings.enabledTabs == [.nowPlaying, .shelf, .clipboard])
   }
 

@@ -32,6 +32,7 @@ public final class Settings {
     static let clipboardEnabled = "clipboardEnabled"
     static let hideInFullScreen = "hideInFullScreen"
     static let openAtLogin = "openAtLogin"
+    static let saveClipboardHistory = "saveClipboardHistory"
   }
 
   @ObservationIgnored private let defaults: UserDefaults
@@ -60,6 +61,9 @@ public final class Settings {
   public var hideInFullScreen: Bool {
     didSet { defaults.set(hideInFullScreen, forKey: Key.hideInFullScreen) }
   }
+  public var saveClipboardHistory: Bool {
+    didSet { defaults.set(saveClipboardHistory, forKey: Key.saveClipboardHistory) }
+  }
   public var openAtLogin: Bool {
     didSet { defaults.set(openAtLogin, forKey: Key.openAtLogin) }
   }
@@ -80,6 +84,7 @@ public final class Settings {
     clipboardEnabled = defaults.object(forKey: Key.clipboardEnabled) as? Bool ?? true
     hideInFullScreen = defaults.object(forKey: Key.hideInFullScreen) as? Bool ?? true
     openAtLogin = defaults.object(forKey: Key.openAtLogin) as? Bool ?? false
+    saveClipboardHistory = defaults.object(forKey: Key.saveClipboardHistory) as? Bool ?? false
   }
 
   public var enabledTabs: [IslandTab] {

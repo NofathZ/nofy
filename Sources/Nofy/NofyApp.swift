@@ -6,10 +6,13 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
   let services = AppServices.live()
   private(set) var island: IslandController?
+  private var clipboardMonitor: ClipboardMonitor?
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     island = IslandController(services: services)
     services.nowPlaying.start()
+    clipboardMonitor = ClipboardMonitor(store: services.clipboard)
+    clipboardMonitor?.start()
   }
 }
 
@@ -21,6 +24,7 @@ struct NofyApp: App {
     MenuBarExtra(Strings.appName, systemImage: "capsule.fill") {
       Button(Strings.showIsland) { delegate.island?.showIsland() }
       Button(Strings.openShelf) { delegate.island?.show(.shelf) }
+      Button(Strings.clipboardHistory) { delegate.island?.show(.clipboard) }
       Divider()
       Button(Strings.quit) { NSApplication.shared.terminate(nil) }
         .keyboardShortcut("q")
