@@ -4,11 +4,21 @@ import SwiftUI
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-  let settings = NofyCore.Settings()
+  let settings: NofyCore.Settings
+  let nowPlaying: NowPlayingStore
   private(set) var island: IslandController?
 
+  override init() {
+    let settings = NofyCore.Settings()
+    self.settings = settings
+    nowPlaying = NowPlayingStore(
+      provider: CompositeNowPlayingProvider.standard(), settings: settings)
+    super.init()
+  }
+
   func applicationDidFinishLaunching(_ notification: Notification) {
-    island = IslandController(settings: settings)
+    island = IslandController(settings: settings, nowPlaying: nowPlaying)
+    nowPlaying.start()
   }
 }
 

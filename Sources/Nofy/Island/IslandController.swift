@@ -10,10 +10,12 @@ final class IslandController {
   }
 
   private let settings: NofyCore.Settings
+  private let nowPlaying: NowPlayingStore
   private var entries: [Entry] = []
 
-  init(settings: NofyCore.Settings) {
+  init(settings: NofyCore.Settings, nowPlaying: NowPlayingStore) {
     self.settings = settings
+    self.nowPlaying = nowPlaying
     NotificationCenter.default.addObserver(
       forName: NSApplication.didChangeScreenParametersNotification,
       object: nil,
@@ -56,7 +58,8 @@ final class IslandController {
         screenFrame: screens[index].frame, style: settings.islandStyle)
       let panel = IslandPanel(frame: frame, hideInFullScreen: settings.hideInFullScreen)
       let model = IslandModel(settings: settings)
-      let host = NSHostingView(rootView: IslandView(model: model, settings: settings))
+      let host = NSHostingView(
+        rootView: IslandView(model: model, settings: settings, nowPlaying: nowPlaying))
       host.sizingOptions = []
       panel.contentView = host
       panel.setFrame(frame, display: true)

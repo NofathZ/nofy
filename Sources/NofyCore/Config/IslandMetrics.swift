@@ -28,3 +28,7 @@ extension IslandMetrics {
   public static let shadowPadding: CGFloat = 28
   public static let expandedCornerRadius: CGFloat = 26
 }
+
+extension IslandMetrics {
+  public static let nowPlayingPollInterval: Duration = .seconds(1)
+}

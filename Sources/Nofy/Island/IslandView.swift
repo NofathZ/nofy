@@ -4,6 +4,7 @@ import SwiftUI
 struct IslandView: View {
   let model: IslandModel
   let settings: NofyCore.Settings
+  let nowPlaying: NowPlayingStore
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
@@ -34,6 +35,13 @@ struct IslandView: View {
     .accessibilityLabel(Strings.appName)
   }
 
+  private var idleText: String {
+    if settings.nowPlayingEnabled, let info = nowPlaying.snapshot.info, info.isPlaying {
+      return info.title
+    }
+    return Strings.idleLabel
+  }
+
   private func pillShape(style: IslandStyle, radius: CGFloat) -> AnyShape {
     switch style {
     case .floating:
@@ -53,13 +61,13 @@ struct IslandView: View {
   @ViewBuilder
   private func content(expanded: Bool) -> some View {
     if expanded {
-      ExpandedView(model: model, settings: settings)
+      ExpandedView(model: model, settings: settings, nowPlaying: nowPlaying)
         .transition(.opacity)
     } else {
       Button {
         model.clicked()
       } label: {
-        Text(Strings.idleLabel)
+        Text(idleText)
           .font(.system(size: 12, weight: .medium))
           .foregroundStyle(Color(white: 0.82))
           .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -73,6 +81,7 @@ struct IslandView: View {
 struct ExpandedView: View {
   let model: IslandModel
   let settings: NofyCore.Settings
+  let nowPlaying: NowPlayingStore
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
@@ -112,7 +121,9 @@ struct ExpandedView: View {
 
   @ViewBuilder
   private var tabContent: some View {
-    if let tab = model.visibleTab {
+    if model.visibleTab == .nowPlaying {
+      NowPlayingView(store: nowPlaying)
+    } else if let tab = model.visibleTab {
       Text("\(title(for: tab)): \(Strings.comingSoon)")
         .font(.system(size: 13))
         .foregroundStyle(Color(white: 0.65))
