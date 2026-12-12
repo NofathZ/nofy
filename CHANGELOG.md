@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill until music plays, then it shows the track title (cut off with … if it is long).
+
 ### Added
 
 - Nofy appears as a menu bar item with a Quit command (first app skeleton, no island yet).

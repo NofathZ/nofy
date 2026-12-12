@@ -48,7 +48,7 @@ struct IslandView: View {
     {
       return info.title
     }
-    return Strings.idleLabel
+    return ""
   }
 
   private func pillShape(style: IslandStyle, radius: CGFloat) -> AnyShape {
@@ -77,6 +77,9 @@ struct IslandView: View {
         model.clicked()
       } label: {
         Text(idleText)
+          .lineLimit(1)
+          .truncationMode(.tail)
+          .padding(.horizontal, 12)
           .font(.system(size: 12, weight: .medium))
           .foregroundStyle(Color(white: 0.82))
           .frame(maxWidth: .infinity, maxHeight: .infinity)

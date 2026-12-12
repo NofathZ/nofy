@@ -43,8 +43,8 @@ Which display; island style; expand on hover or click; hover delay; one switch p
 
 | Item | Value |
 | --- | --- |
-| Idle pill, attached | 200 × 28 pt |
-| Idle pill, floating | 200 × 24 pt, 4 pt from the top edge |
+| Idle pill, attached | 130 × 28 pt |
+| Idle pill, floating | 130 × 24 pt, 4 pt from the top edge |
 | Expanded panel | 560 × 196 pt |
 | Hover delay default | 300 ms |
 

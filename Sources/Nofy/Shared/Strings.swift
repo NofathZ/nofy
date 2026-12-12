@@ -5,7 +5,6 @@ enum Strings {
   static let collapse = "Collapse"
   static let expandIsland = "Expand Nofy island"
   static let collapseIsland = "Collapse island"
-  static let idleLabel = "Nofy"
 
   static let tabNowPlaying = "Now Playing"
   static let tabShelf = "Shelf"
