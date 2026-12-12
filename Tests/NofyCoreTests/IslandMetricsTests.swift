@@ -1,3 +1,4 @@
+import CoreGraphics
 import Testing
 
 @testable import NofyCore
@@ -29,5 +30,23 @@ import Testing
     #expect(IslandMetrics.idleWidth < IslandMetrics.expandedSize.width / 2)
     #expect(
       IslandGeometry.pillSize(expanded: false, style: .floating).width == IslandMetrics.idleWidth)
+  }
+}
+
+@Suite struct ExpandedPanelTests {
+  @Test func expandedPanelMatchesTheV02Design() {
+    #expect(IslandMetrics.expandedSize == CGSize(width: 640, height: 288))
+    #expect(IslandMetrics.expandedCornerRadius * 2 <= IslandMetrics.expandedSize.height)
+  }
+
+  @Test func panelFrameFitsTheExpandedPillWithShadowRoom() {
+    let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    for style in IslandStyle.allCases {
+      let frame = IslandGeometry.panelFrame(screenFrame: screen, style: style)
+      #expect(frame.width >= IslandMetrics.expandedSize.width + 2 * IslandMetrics.shadowPadding)
+      #expect(
+        frame.height
+          >= IslandMetrics.expandedSize.height + IslandMetrics.topGap(for: style))
+    }
   }
 }

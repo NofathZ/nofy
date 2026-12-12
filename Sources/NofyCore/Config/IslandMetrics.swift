@@ -5,7 +5,7 @@ public enum IslandMetrics {
   public static let attachedIdleHeight: CGFloat = 28
   public static let floatingIdleHeight: CGFloat = 24
   public static let floatingTopGap: CGFloat = 4
-  public static let expandedSize = CGSize(width: 560, height: 220)
+  public static let expandedSize = CGSize(width: 640, height: 288)
   public static let defaultHoverDelayMilliseconds = 300
 
   public static func idleHeight(for style: IslandStyle) -> CGFloat {
@@ -26,7 +26,7 @@ public enum IslandMetrics {
 extension IslandMetrics {
   public static let collapseDelay: Duration = .milliseconds(200)
   public static let shadowPadding: CGFloat = 28
-  public static let expandedCornerRadius: CGFloat = 26
+  public static let expandedCornerRadius: CGFloat = 32
 }
 
 extension IslandMetrics {
