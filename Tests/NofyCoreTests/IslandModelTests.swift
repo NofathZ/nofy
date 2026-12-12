@@ -51,7 +51,8 @@ import Testing
     let settings = makeSettings()
     settings.nowPlayingEnabled = false
     let model = IslandModel(settings: settings)
-    #expect(model.visibleTab == .focus)
+    model.selectedTab = .nowPlaying
+    #expect(model.visibleTab == .home)
   }
 }
 

@@ -142,7 +142,9 @@ struct ExpandedView: View {
 
   @ViewBuilder
   private var tabContent: some View {
-    if model.visibleTab == .nowPlaying {
+    if model.visibleTab == .home {
+      HomeView(model: model, services: services)
+    } else if model.visibleTab == .nowPlaying {
       NowPlayingView(store: services.nowPlaying)
     } else if model.visibleTab == .shelf {
       ShelfView(store: services.shelf)
@@ -163,6 +165,7 @@ struct ExpandedView: View {
 
   private func title(for tab: IslandTab) -> String {
     switch tab {
+    case .home: Strings.tabHome
     case .nowPlaying: Strings.tabNowPlaying
     case .focus: Strings.tabFocus
     case .shelf: Strings.tabShelf

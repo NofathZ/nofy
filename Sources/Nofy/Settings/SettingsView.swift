@@ -36,6 +36,20 @@ struct SettingsView: View {
       }
 
       Section(Strings.settingsFeatures) {
+        Toggle(Strings.settingsHome, isOn: $settings.homeEnabled)
+        Picker(Strings.settingsHomeLeft, selection: homeLeft) {
+          ForEach(HomeWidget.allCases) { Text(widgetName($0)).tag($0) }
+        }
+        .disabled(!settings.homeEnabled)
+        Picker(Strings.settingsHomeRight, selection: homeRight) {
+          ForEach(HomeWidget.allCases) { Text(widgetName($0)).tag($0) }
+        }
+        .disabled(!settings.homeEnabled)
+        HStack {
+          Button(Strings.presetMusicFocus) { settings.apply(.musicAndFocus) }
+          Button(Strings.presetShelfClipboard) { settings.apply(.shelfAndClipboard) }
+        }
+        .disabled(!settings.homeEnabled)
         Toggle(Strings.tabNowPlaying, isOn: $settings.nowPlayingEnabled)
         Toggle(Strings.tabFocus, isOn: $settings.focusEnabled)
         Toggle(Strings.settingsFocusSound, isOn: $settings.focusSoundEnabled)
@@ -65,6 +79,23 @@ struct SettingsView: View {
     .fixedSize(horizontal: false, vertical: true)
     .onAppear {
       if settings.openAtLogin != LoginItem.isEnabled { settings.openAtLogin = LoginItem.isEnabled }
+    }
+  }
+
+  private var homeLeft: Binding<HomeWidget> {
+    Binding(get: { settings.homeLeft }, set: { settings.setHomeLeft($0) })
+  }
+
+  private var homeRight: Binding<HomeWidget> {
+    Binding(get: { settings.homeRight }, set: { settings.setHomeRight($0) })
+  }
+
+  private func widgetName(_ widget: HomeWidget) -> String {
+    switch widget {
+    case .nowPlaying: Strings.tabNowPlaying
+    case .focus: Strings.tabFocus
+    case .clipboard: Strings.tabClipboard
+    case .shelf: Strings.tabShelf
     }
   }
 
