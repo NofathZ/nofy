@@ -8,7 +8,7 @@ Planned for the first version:
 - **Shelf:** drop files on the island to keep them handy
 - **Clipboard:** your recent copies, one click to copy again
 
-Status: early setup. Nothing to install yet. See [`docs/PROGRESS.md`](./docs/PROGRESS.md).
+Status: v1 features are built on `staging` and waiting for hands-on testing; nothing is released yet. See [`docs/PROGRESS.md`](./docs/PROGRESS.md).
 
 ## Requirements
 

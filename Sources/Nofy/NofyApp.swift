@@ -14,6 +14,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     clipboardMonitor = ClipboardMonitor(store: services.clipboard)
     clipboardMonitor?.start()
   }
+
+  func openSettings() {
+    NSApp.activate(ignoringOtherApps: true)
+    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+  }
 }
 
 @main
@@ -26,8 +31,13 @@ struct NofyApp: App {
       Button(Strings.openShelf) { delegate.island?.show(.shelf) }
       Button(Strings.clipboardHistory) { delegate.island?.show(.clipboard) }
       Divider()
+      Button(Strings.settingsMenu) { delegate.openSettings() }
+        .keyboardShortcut(",")
       Button(Strings.quit) { NSApplication.shared.terminate(nil) }
         .keyboardShortcut("q")
+    }
+    SwiftUI.Settings {
+      SettingsView(settings: delegate.services.settings)
     }
   }
 }

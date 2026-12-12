@@ -17,12 +17,14 @@
 
 - 2026-12-13: Shelf merged (PR #5). `feat/clipboard`: in-memory text history, skips concealed and transient items, optional disk saving setting (`saveClipboardHistory`, default off, no switch in the UI yet).
 
+- 2026-12-13: Clipboard merged (PR #6). `feat/settings-window`: Settings window with every v1 setting, login item through `SMAppService`.
+
 ## Next
 
-1. **Design doc** in `docs/superpowers/specs/`: drafted 2026-12-13, needs the owner's approval.
-2. **Spike: Now Playing on macOS 27.2.** Find out which source works (private MediaRemote vs. AppleScript for Music and Spotify). Results go in `docs/spikes/`.
-3. ~~Scaffold~~ done 2026-12-13 (`chore/scaffold-package`).
-4. **v1 features:** floating pill, hover to expand, Now Playing, Shelf, Clipboard, menu bar item, Settings window.
+1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.
+2. **Approve the design doc** in `docs/superpowers/specs/` (draft since 2026-12-13) and answer its open questions (idle behaviour, clipboard size).
+3. Fix what testing finds (record each in `docs/BUGS.md`), then the release PR `staging` → `master` (`docs/RELEASING.md`, the release gate in `CLAUDE.md` rule 14).
+4. Install Spotify and verify the Spotify script; decide on browser media (YouTube) later.
 
 ## Later
 
