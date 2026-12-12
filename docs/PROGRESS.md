@@ -21,6 +21,8 @@
 
 - 2026-12-13: Idle pill made smaller and blank (PR #8). Started v2 (Home widgets, Focus timer, Shelf trays, panel redesign): spec drafted in `docs/superpowers/specs/2026-12-13-nofy-v2-ui-update.md`, waiting for approval.
 
+- 2026-12-13: Idle pill (PR #8) and v2 spec with the V02 dock (PR #9) merged. `feat/focus-timer`: `FocusTimer` in `NofyCore`, Focus tab, countdown in the idle pill, sound setting. Still in the current tab bar; the dock comes in `feat/panel-redesign`.
+
 ## Next
 
 1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.

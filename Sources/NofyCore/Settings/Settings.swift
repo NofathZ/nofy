@@ -13,6 +13,7 @@ public enum DisplayChoice: String, CaseIterable, Sendable {
 
 public enum IslandTab: String, CaseIterable, Sendable, Identifiable {
   case nowPlaying
+  case focus
   case shelf
   case clipboard
 
@@ -33,6 +34,9 @@ public final class Settings {
     static let hideInFullScreen = "hideInFullScreen"
     static let openAtLogin = "openAtLogin"
     static let saveClipboardHistory = "saveClipboardHistory"
+    static let focusEnabled = "focusEnabled"
+    static let focusSoundEnabled = "focusSoundEnabled"
+    static let focusDurationSeconds = "focusDurationSeconds"
   }
 
   @ObservationIgnored private let defaults: UserDefaults
@@ -61,6 +65,15 @@ public final class Settings {
   public var hideInFullScreen: Bool {
     didSet { defaults.set(hideInFullScreen, forKey: Key.hideInFullScreen) }
   }
+  public var focusEnabled: Bool {
+    didSet { defaults.set(focusEnabled, forKey: Key.focusEnabled) }
+  }
+  public var focusSoundEnabled: Bool {
+    didSet { defaults.set(focusSoundEnabled, forKey: Key.focusSoundEnabled) }
+  }
+  public var focusDurationSeconds: Int {
+    didSet { defaults.set(focusDurationSeconds, forKey: Key.focusDurationSeconds) }
+  }
   public var saveClipboardHistory: Bool {
     didSet { defaults.set(saveClipboardHistory, forKey: Key.saveClipboardHistory) }
   }
@@ -84,6 +97,11 @@ public final class Settings {
     clipboardEnabled = defaults.object(forKey: Key.clipboardEnabled) as? Bool ?? true
     hideInFullScreen = defaults.object(forKey: Key.hideInFullScreen) as? Bool ?? true
     openAtLogin = defaults.object(forKey: Key.openAtLogin) as? Bool ?? false
+    focusEnabled = defaults.object(forKey: Key.focusEnabled) as? Bool ?? true
+    focusSoundEnabled = defaults.object(forKey: Key.focusSoundEnabled) as? Bool ?? true
+    let savedFocus = defaults.object(forKey: Key.focusDurationSeconds) as? Int
+    focusDurationSeconds = min(
+      max(savedFocus ?? FocusLimits.defaultSeconds, FocusLimits.minSeconds), FocusLimits.maxSeconds)
     saveClipboardHistory = defaults.object(forKey: Key.saveClipboardHistory) as? Bool ?? false
   }
 
@@ -94,6 +112,7 @@ public final class Settings {
   public func isEnabled(_ tab: IslandTab) -> Bool {
     switch tab {
     case .nowPlaying: nowPlayingEnabled
+    case .focus: focusEnabled
     case .shelf: shelfEnabled
     case .clipboard: clipboardEnabled
     }

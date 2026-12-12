@@ -36,6 +36,9 @@ struct SettingsView: View {
 
       Section(Strings.settingsFeatures) {
         Toggle(Strings.tabNowPlaying, isOn: $settings.nowPlayingEnabled)
+        Toggle(Strings.tabFocus, isOn: $settings.focusEnabled)
+        Toggle(Strings.settingsFocusSound, isOn: $settings.focusSoundEnabled)
+          .disabled(!settings.focusEnabled)
         Toggle(Strings.tabShelf, isOn: $settings.shelfEnabled)
         Toggle(Strings.tabClipboard, isOn: $settings.clipboardEnabled)
         Toggle(Strings.settingsSaveClipboard, isOn: $settings.saveClipboardHistory)
