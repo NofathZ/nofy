@@ -49,4 +49,6 @@ Not checked: play / pause / next / previous (would change playback), the permiss
 
 ## Decision
 
+2026-12-13 status note: v1 is built on option 2 (AppleScript for Music and the Spotify desktop app), by the owner's instruction to focus on those two apps. No private API is used. Spotify artwork is not shown: Spotify only gives a web URL, and Nofy makes no network calls (`CLAUDE.md` rule 4). Browser media stays out of v1.
+
 Pending the owner's choice among the options above. Whatever is chosen sits behind `NowPlayingProvider`; a private API gets its own file and an entry in `docs/PRIVATE-APIS.md`.

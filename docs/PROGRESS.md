@@ -11,6 +11,8 @@
 
 - 2026-12-13: Scaffold merged (PR #2). `feat/floating-island`: floating or attached island, hover/click expand, `Settings` store, tabs as placeholders.
 
+- 2026-12-13: Floating island merged (PR #3). `feat/now-playing`: Music and Spotify desktop via AppleScript, behind `NowPlayingProvider`.
+
 ## Next
 
 1. **Design doc** in `docs/superpowers/specs/`: drafted 2026-12-13, needs the owner's approval.

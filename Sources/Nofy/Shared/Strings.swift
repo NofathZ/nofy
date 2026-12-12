@@ -11,5 +11,13 @@ enum Strings {
   static let tabShelf = "Shelf"
   static let tabClipboard = "Clipboard"
   static let comingSoon = "Coming soon"
+  static let nowPlayingNothing = "Nothing is playing in Music or Spotify"
+  static func nowPlayingDenied(_ app: String) -> String {
+    "Allow Nofy to control \(app) in System Settings > Privacy & Security > Automation"
+  }
+  static let previousTrack = "Previous track"
+  static let nextTrack = "Next track"
+  static let play = "Play"
+  static let pause = "Pause"
   static let noTabsEnabled = "Turn a feature on in Settings"
 }
