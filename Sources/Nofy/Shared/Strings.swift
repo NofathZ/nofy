@@ -30,5 +30,28 @@ enum Strings {
   static let clipboardNow = "now"
   static let clipboardCopyHint = "Copies this item again"
   static let clipboardHistory = "Clipboard history"
+  static let settingsTitle = "Nofy Settings"
+  static let settingsMenu = "Settings…"
+  static let settingsIsland = "Island"
+  static let settingsFeatures = "Features"
+  static let settingsGeneral = "General"
+  static let settingsDisplay = "Show island on"
+  static let displayMain = "Main display"
+  static let displayAll = "All displays without a notch"
+  static let settingsStyle = "Island style"
+  static let styleFloating = "Floating"
+  static let styleAttached = "Attached"
+  static let settingsExpand = "Expand the island"
+  static let expandHover = "On hover"
+  static let expandClick = "On click"
+  static let settingsHoverDelay = "Hover delay"
+  static let settingsSaveClipboard = "Keep clipboard history after quitting"
+  static let settingsSaveClipboardNote =
+    "Off by default. When on, copied text is saved on this Mac in Nofy's preferences."
+  static let settingsHideFullScreen = "Hide in full-screen apps"
+  static let settingsOpenAtLogin = "Open at login"
+  static func settingsLoginFailed(_ reason: String) -> String {
+    "Could not change the login item: \(reason)"
+  }
   static let noTabsEnabled = "Turn a feature on in Settings"
 }
