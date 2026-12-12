@@ -19,12 +19,15 @@
 
 - 2026-12-13: Clipboard merged (PR #6). `feat/settings-window`: Settings window with every v1 setting, login item through `SMAppService`.
 
+- 2026-12-13: Idle pill made smaller and blank (PR #8). Started v2 (Home widgets, Focus timer, Shelf trays, panel redesign): spec drafted in `docs/superpowers/specs/2026-12-13-nofy-v2-ui-update.md`, waiting for approval.
+
 ## Next
 
 1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.
 2. **Approve the design doc** in `docs/superpowers/specs/` (draft since 2026-12-13) and answer its open questions (idle behaviour, clipboard size).
 3. Fix what testing finds (record each in `docs/BUGS.md`), then the release PR `staging` → `master` (`docs/RELEASING.md`, the release gate in `CLAUDE.md` rule 14).
-4. Install Spotify and verify the Spotify script; decide on browser media (YouTube) later.
+4. **v2:** approve the v2 spec, then build in the order it lists (focus timer, shelf trays, home widgets, panel redesign).
+5. Install Spotify and verify the Spotify script; decide on browser media (YouTube) later.
 
 ## Later
 
