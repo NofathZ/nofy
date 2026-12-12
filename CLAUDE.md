@@ -32,7 +32,7 @@ Dependencies point one way: `Nofy` (app target) → `NofyCore` (library). `NofyC
 
 ## Build & test
 
-- `scripts/lint.sh`, `swift build` and `swift test` must pass before any commit.
+- `scripts/lint.sh`, `swift build` and the tests (`scripts/test.sh`, which is `swift test` plus the macro workaround for the Command Line Tools, BUG-001) must pass before any commit.
 - Tests use Swift Testing (`import Testing`), which works with the Command Line Tools. Do not switch to XCTest.
 - `scripts/build-app.sh` assembles `build/Nofy.app` from the SwiftPM binary and `Packaging/Info.plist`. It must succeed before any commit that touches `Sources/Nofy/` or `Packaging/`.
 - UI automation tests are planned but not set up. Do not add a UI test framework on the side of another task.
