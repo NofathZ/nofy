@@ -18,7 +18,17 @@ enum Strings {
   static let nextTrack = "Next track"
   static let play = "Play"
   static let pause = "Pause"
-  static let shelfDropHere = "Drop files here"
+  static func shelfDropHere(_ tray: String) -> String { "Drop files into \(tray)" }
+  static let shelfClearUnpinned = "Clear unpinned files"
+  static let shelfDeleteTray = "Delete tray"
+  static let shelfNewTray = "New tray"
+  static func shelfPin(_ name: String) -> String { "Pin \(name)" }
+  static func shelfUnpin(_ name: String) -> String { "Unpin \(name)" }
+  static let settingsShelfTrays = "Shelf trays"
+  static let settingsTrayName = "Tray name"
+  static func settingsShelfTraysNote(_ max: Int) -> String {
+    "Up to \(max) trays. Press Return to rename one. Inbox always exists."
+  }
   static let shelfDragOut = "Drag them out again later"
   static let shelfOpenHint = "Opens the file. Drag to move it elsewhere."
   static func shelfRemove(_ name: String) -> String { "Remove \(name) from the shelf" }

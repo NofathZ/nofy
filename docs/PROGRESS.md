@@ -23,6 +23,8 @@
 
 - 2026-12-13: Idle pill (PR #8) and v2 spec with the V02 dock (PR #9) merged. `feat/focus-timer`: `FocusTimer` in `NofyCore`, Focus tab, countdown in the idle pill, sound setting. Still in the current tab bar; the dock comes in `feat/panel-redesign`.
 
+- 2026-12-13: Focus timer merged (PR #10). `feat/shelf-trays`: trays, pinning, migration of the old shelf into Inbox, tray names in Settings (no text entry in the panel because it never takes keyboard focus).
+
 ## Next
 
 1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.

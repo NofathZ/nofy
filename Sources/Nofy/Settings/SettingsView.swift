@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
   @Bindable var settings: NofyCore.Settings
+  let shelf: ShelfStore
   @StateObject private var login = LoginState()
 
   var body: some View {
@@ -47,6 +48,8 @@ struct SettingsView: View {
           .font(.caption)
           .foregroundStyle(.secondary)
       }
+
+      ShelfTraysSection(store: shelf)
 
       Section(Strings.settingsGeneral) {
         Toggle(Strings.settingsHideFullScreen, isOn: $settings.hideInFullScreen)
