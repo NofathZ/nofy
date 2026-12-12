@@ -17,8 +17,7 @@ import Testing
     let model = IslandModel(settings: makeSettings())
     model.hoverChanged(true)
     #expect(!model.isExpanded)
-    try await Task.sleep(for: .milliseconds(120))
-    #expect(model.isExpanded)
+    #expect(await waitUntil { model.isExpanded })
   }
 
   @Test func leavingBeforeTheDelayCancelsExpansion() async throws {
@@ -43,8 +42,7 @@ import Testing
     model.expand()
     model.hoverChanged(false)
     #expect(model.isExpanded)
-    try await Task.sleep(for: .milliseconds(450))
-    #expect(!model.isExpanded)
+    #expect(await waitUntil { !model.isExpanded })
   }
 
   @Test func disabledTabIsNeverShown() {
