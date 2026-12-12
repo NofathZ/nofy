@@ -1,7 +1,7 @@
 import CoreGraphics
 
 public enum IslandMetrics {
-  public static let idleWidth: CGFloat = 200
+  public static let idleWidth: CGFloat = 130
   public static let attachedIdleHeight: CGFloat = 28
   public static let floatingIdleHeight: CGFloat = 24
   public static let floatingTopGap: CGFloat = 4

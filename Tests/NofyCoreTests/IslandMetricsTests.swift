@@ -23,3 +23,11 @@ import Testing
     }
   }
 }
+
+@Suite struct IdleWidthTests {
+  @Test func idlePillIsNarrowerThanTheExpandedPanel() {
+    #expect(IslandMetrics.idleWidth < IslandMetrics.expandedSize.width / 2)
+    #expect(
+      IslandGeometry.pillSize(expanded: false, style: .floating).width == IslandMetrics.idleWidth)
+  }
+}
