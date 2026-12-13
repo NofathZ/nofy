@@ -49,7 +49,7 @@ struct HomeView: View {
 
   private func title(_ widget: HomeWidget) -> String {
     switch widget {
-    case .nowPlaying: Strings.tabNowPlaying
+    case .nowPlaying: Strings.widgetMusic
     case .clipboard: Strings.tabClipboard
     case .shelf: Strings.tabShelf
     }
@@ -61,37 +61,22 @@ private struct NowPlayingWidget: View {
 
   var body: some View {
     if let info = store.snapshot.info {
-      VStack(alignment: .leading, spacing: 8) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text(info.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-          Text(info.artist).font(.system(size: 11)).foregroundStyle(Color(white: 0.65)).lineLimit(1)
-        }
-        HStack(spacing: 18) {
-          control("backward.fill", Strings.previousTrack) { await store.send(.previous) }
-          control(
-            info.isPlaying ? "pause.fill" : "play.fill",
-            info.isPlaying ? Strings.pause : Strings.play
-          ) {
-            await store.send(.playPause)
+      VStack(alignment: .leading, spacing: 12) {
+        HStack(spacing: 12) {
+          TrackArtwork(data: store.artwork, source: info.source, size: 64)
+          VStack(alignment: .leading, spacing: 2) {
+            Text(info.title).font(.system(size: 16, weight: .bold)).lineLimit(1)
+            Text(info.artist).font(.system(size: 12)).foregroundStyle(Color(white: 0.65))
+              .lineLimit(1)
           }
-          control("forward.fill", Strings.nextTrack) { await store.send(.next) }
+          Spacer(minLength: 0)
+          AccentPlayButton(isPlaying: info.isPlaying, size: 42) { await store.send(.playPause) }
         }
+        PlaybackWaveform(info: info, barCount: 44, height: 22)
       }
     } else {
       Text(Strings.nowPlayingNothing).font(.system(size: 12)).foregroundStyle(Color(white: 0.65))
     }
-  }
-
-  private func control(_ symbol: String, _ label: String, _ action: @escaping () async -> Void)
-    -> some View
-  {
-    Button {
-      Task { await action() }
-    } label: {
-      Image(systemName: symbol).font(.system(size: 14)).frame(width: 28, height: 28)
-    }
-    .buttonStyle(.plain)
-    .accessibilityLabel(label)
   }
 }
 
