@@ -12,8 +12,8 @@ Full scope: `docs/superpowers/specs/2026-12-13-nofy-v1-design.md`.
 - Hover expands it after a short delay. A setting switches to expanding on click.
 - The expanded panel has three tabs in v1: Now Playing, Shelf, Clipboard.
 - A status item in the menu bar opens a menu: Show island, Open shelf, Clipboard history, Settings, Quit.
-- Island style is a setting with two options: **Floating** (default; gap above, fully round, soft shadow) and **Attached** (touches the top edge, notch-like).
-- Settings: which display, island style, expand on hover or click, hide in full-screen apps, open at login, one switch per feature.
+- The island is attached to the top edge (notch-like, only the bottom corners rounded). A Floating style was offered at first and removed on 2026-12-13 (owner did not like it).
+- Settings: which display, expand on hover or click, hide in full-screen apps, open at login, one switch per feature.
 
 ## v2 (proposed, 2026-12-13)
 

@@ -14,7 +14,6 @@ import Testing
 
   @Test func defaultsMatchTheDesign() {
     let settings = Settings(defaults: makeDefaults())
-    #expect(settings.islandStyle == .floating)
     #expect(settings.expandTrigger == .hover)
     #expect(settings.hoverDelayMilliseconds == 300)
     #expect(settings.displayChoice == .main)
@@ -30,11 +29,9 @@ import Testing
   @Test func changesPersist() {
     let defaults = makeDefaults()
     let first = Settings(defaults: defaults)
-    first.islandStyle = .attached
     first.expandTrigger = .click
     first.shelfEnabled = false
     let second = Settings(defaults: defaults)
-    #expect(second.islandStyle == .attached)
     #expect(second.expandTrigger == .click)
     #expect(second.enabledTabs == [.home, .nowPlaying, .focus, .clipboard])
   }

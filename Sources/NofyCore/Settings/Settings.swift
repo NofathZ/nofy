@@ -57,7 +57,6 @@ public enum HomePreset: String, CaseIterable, Sendable, Identifiable {
 @Observable
 public final class Settings {
   private enum Key {
-    static let islandStyle = "islandStyle"
     static let expandTrigger = "expandTrigger"
     static let hoverDelayMilliseconds = "hoverDelayMilliseconds"
     static let displayChoice = "displayChoice"
@@ -77,9 +76,6 @@ public final class Settings {
 
   @ObservationIgnored private let defaults: UserDefaults
 
-  public var islandStyle: IslandStyle {
-    didSet { defaults.set(islandStyle.rawValue, forKey: Key.islandStyle) }
-  }
   public var expandTrigger: ExpandTrigger {
     didSet { defaults.set(expandTrigger.rawValue, forKey: Key.expandTrigger) }
   }
@@ -128,8 +124,6 @@ public final class Settings {
 
   public init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
-    islandStyle =
-      defaults.string(forKey: Key.islandStyle).flatMap(IslandStyle.init(rawValue:)) ?? .default
     expandTrigger =
       defaults.string(forKey: Key.expandTrigger).flatMap(ExpandTrigger.init(rawValue:)) ?? .hover
     hoverDelayMilliseconds =

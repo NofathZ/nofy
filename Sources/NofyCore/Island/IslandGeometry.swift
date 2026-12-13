@@ -1,22 +1,22 @@
 import CoreGraphics
 
 public enum IslandGeometry {
-  public static func pillSize(expanded: Bool, style: IslandStyle) -> CGSize {
+  public static func pillSize(expanded: Bool) -> CGSize {
     expanded
       ? IslandMetrics.expandedSize
-      : CGSize(width: IslandMetrics.idleWidth, height: IslandMetrics.idleHeight(for: style))
+      : CGSize(width: IslandMetrics.idleWidth, height: IslandMetrics.idleHeight)
   }
 
-  public static func cornerRadius(expanded: Bool, style: IslandStyle) -> CGFloat {
+  public static func cornerRadius(expanded: Bool) -> CGFloat {
     expanded
       ? IslandMetrics.expandedCornerRadius
-      : IslandMetrics.idleHeight(for: style) / 2
+      : IslandMetrics.idleHeight / 2
   }
 
-  public static func panelFrame(screenFrame: CGRect, style: IslandStyle) -> CGRect {
+  public static func panelFrame(screenFrame: CGRect) -> CGRect {
     let pad = IslandMetrics.shadowPadding
     let width = IslandMetrics.expandedSize.width + 2 * pad
-    let height = IslandMetrics.topGap(for: style) + IslandMetrics.expandedSize.height + pad
+    let height = IslandMetrics.expandedSize.height + pad
     return CGRect(
       x: screenFrame.midX - width / 2,
       y: screenFrame.maxY - height,

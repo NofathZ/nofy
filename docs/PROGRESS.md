@@ -42,3 +42,5 @@
 - Volume and brightness pop-up, focus timer, notifications, calendar
 - Moving aside when an app's menus reach the center (needs Accessibility)
 - Signing with a Developer ID and notarization, if Nofy is shared
+
+- 2026-12-13: V02 panel redesign merged (PR #13). `feat/attached-only-island`: the Floating style and its setting are removed; the island is always attached to the top edge.

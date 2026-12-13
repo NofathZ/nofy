@@ -36,7 +36,6 @@ final class IslandController {
 
   private func observeSettings() {
     withObservationTracking {
-      _ = settings.islandStyle
       _ = settings.displayChoice
       _ = settings.hideInFullScreen
     } onChange: { [weak self] in
@@ -57,8 +56,7 @@ final class IslandController {
       ScreenInfo(hasNotch: $0.safeAreaInsets.top > 0, isMain: $0 == main)
     }
     for index in DisplayTargeting.targets(screens: infos, choice: settings.displayChoice) {
-      let frame = IslandGeometry.panelFrame(
-        screenFrame: screens[index].frame, style: settings.islandStyle)
+      let frame = IslandGeometry.panelFrame(screenFrame: screens[index].frame)
       let panel = IslandPanel(frame: frame, hideInFullScreen: settings.hideInFullScreen)
       let model = IslandModel(settings: settings)
       let host = NSHostingView(
