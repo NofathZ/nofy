@@ -25,67 +25,34 @@ struct NowPlayingView: View {
   }
 
   private func playing(_ info: NowPlayingInfo) -> some View {
-    HStack(spacing: 16) {
-      artwork
-      VStack(alignment: .leading, spacing: 8) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text(info.title).font(.system(size: 17, weight: .semibold)).lineLimit(1)
+    VStack(spacing: 18) {
+      HStack(spacing: 18) {
+        TrackArtwork(data: store.artwork, source: info.source, size: 96)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(info.title).font(.system(size: 22, weight: .bold)).lineLimit(1)
           Text("\(info.artist) · \(info.source.displayName)")
-            .font(.system(size: 12))
+            .font(.system(size: 13))
             .foregroundStyle(Color(white: 0.65))
             .lineLimit(1)
         }
-        progress(info)
+        Spacer(minLength: 0)
         controls(info)
       }
+      PlaybackWaveform(info: info, barCount: 96, height: 34, spacing: 2)
     }
-  }
-
-  private var artwork: some View {
-    Group {
-      if let data = store.artwork, let image = NSImage(data: data) {
-        Image(nsImage: image).resizable().scaledToFill()
-      } else {
-        ZStack {
-          Color(white: 0.17)
-          Image(systemName: "music.note").foregroundStyle(Color(white: 0.55))
-        }
-      }
-    }
-    .frame(width: 112, height: 112)
-    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-    .accessibilityHidden(true)
-  }
-
-  private func progress(_ info: NowPlayingInfo) -> some View {
-    TimelineView(.periodic(from: .now, by: 1)) { context in
-      HStack(spacing: 8) {
-        Text(format(info.position(at: context.date)))
-        ProgressView(value: info.progress(at: context.date))
-          .progressViewStyle(.linear)
-          .tint(.white)
-        Text(info.duration > 0 ? format(info.duration) : "--:--")
-      }
-      .font(.system(size: 11).monospacedDigit())
-      .foregroundStyle(Color(white: 0.65))
-    }
+    .padding(.horizontal, 6)
+    .frame(maxHeight: .infinity)
   }
 
   private func controls(_ info: NowPlayingInfo) -> some View {
-    HStack(spacing: 22) {
-      Spacer()
-      button("backward.fill", Strings.previousTrack) { await store.send(.previous) }
-      button(
-        info.isPlaying ? "pause.fill" : "play.fill", info.isPlaying ? Strings.pause : Strings.play
-      ) {
-        await store.send(.playPause)
-      }
-      button("forward.fill", Strings.nextTrack) { await store.send(.next) }
-      Spacer()
+    HStack(spacing: 14) {
+      skip("backward.fill", Strings.previousTrack) { await store.send(.previous) }
+      AccentPlayButton(isPlaying: info.isPlaying, size: 52) { await store.send(.playPause) }
+      skip("forward.fill", Strings.nextTrack) { await store.send(.next) }
     }
   }
 
-  private func button(_ symbol: String, _ label: String, _ action: @escaping () async -> Void)
+  private func skip(_ symbol: String, _ label: String, _ action: @escaping () async -> Void)
     -> some View
   {
     Button {
@@ -95,10 +62,5 @@ struct NowPlayingView: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel(label)
-  }
-
-  private func format(_ seconds: TimeInterval) -> String {
-    let total = Int(seconds.rounded(.down))
-    return String(format: "%d:%02d", total / 60, total % 60)
   }
 }

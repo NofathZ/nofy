@@ -47,3 +47,7 @@
 
 - 2026-12-13: `feat/remove-focus-timer`: the Focus timer (tab, Home widget, idle pill countdown, settings) is removed; the owner did not like it. Home defaults are now Now Playing + Shelf.
 - 2026-12-13: Floating style removed (PR #15), Spotify detection fixed (PR #14, BUG-003). `feat/media-idle-pill`: while media plays the idle pill shows moving bars instead of the title.
+
+- 2026-12-13: `feat/music-widget-card`: Home Now Playing widget redesigned (round play button, waveform progress).
+
+- 2026-12-13: accent color: one lavender (#C0AFF8) in `Palette`, used by the Music widget play button and the media bars. Dock and other controls stay white.

@@ -6,6 +6,7 @@ enum Strings {
   static let collapseIsland = "Collapse island"
 
   static let tabNowPlaying = "Now Playing"
+  static let widgetMusic = "Music"
   static let tabShelf = "Shelf"
   static let tabClipboard = "Clipboard"
   static let comingSoon = "Coming soon"

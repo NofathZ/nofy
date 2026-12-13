@@ -46,7 +46,7 @@ Home, Music (was Now Playing), Focus, Shelf, Clipboard. Each page can be switche
 
 ## Idle pill
 
-130 pt wide, blank, when nothing happens. While media plays: 200 pt wide, animated orange bars on the right and nothing on the left, no text (owner's pick, 2026-12-13). Countdown while the timer runs.
+130 pt wide, blank, when nothing happens. While media plays: 200 pt wide, animated lavender bars on the right and nothing on the left, no text (owner's pick, 2026-12-13). Countdown while the timer runs.
 
 ## Privacy and permissions
 

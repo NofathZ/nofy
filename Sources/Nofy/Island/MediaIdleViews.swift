@@ -11,7 +11,7 @@ struct EqualizerBars: View {
         ForEach(phases.indices, id: \.self) { index in
           let level = reduceMotion ? 0.6 : 0.5 + 0.5 * sin(t * 6 + phases[index])
           Capsule()
-            .fill(Color.orange)
+            .fill(Color.nofyAccent)
             .frame(width: 2.5, height: 4 + 10 * level)
         }
       }
