@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Fixed
 
 - Spotify was never shown in Now Playing. It now shows the track that is playing in the Spotify desktop app.
