@@ -34,6 +34,10 @@ enum Strings {
   static let openShelf = "Open shelf"
   static let clipboardEmpty = "Copy something and it shows up here"
   static let clipboardClear = "Clear history"
+  static let clipboardLatest = "Latest"
+  static let clipboardEmptyDetail = "Click an item later to copy it again"
+  static func clipboardCount(_ n: Int) -> String { n == 1 ? "1 item" : "\(n) items" }
+  static func shelfCount(_ n: Int) -> String { n == 1 ? "1 file" : "\(n) files" }
   static let clipboardCopied = "Copied"
   static let clipboardNow = "now"
   static let clipboardCopyHint = "Copies this item again"
@@ -60,6 +64,10 @@ enum Strings {
   }
   static let tabHome = "Home"
   static let homeWidgetOff = "Turned off in Settings"
+  static func homeShelfEmpty(_ tray: String) -> String { "\(tray) is empty" }
+  static let homeShelfDropHint = "Drop files on the island"
+  static let homeClipboardNothing = "Nothing copied yet"
+  static let clipboardTapToCopy = "Click to copy"
   static func homeOpenPage(_ name: String) -> String { "Open \(name)" }
   static func homeShelfSummary(_ tray: String, _ count: Int) -> String {
     count == 1 ? "\(tray): 1 file" : "\(tray): \(count) files"

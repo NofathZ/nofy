@@ -8,6 +8,8 @@
 
 ### Changed
 
+- The Shelf and Clipboard widgets on Home match: an empty shelf or clipboard shows a lavender icon with a hint, the shelf shows file tiles with a +N tile, and the clipboard shows the latest item with a Latest tag and a copied check.
+- Shelf and Clipboard pages have a new look: lavender tray tabs, rounded file cards with a lavender outline for pinned files, a file count and a trash button, clipboard items as cards in two columns (the newest is tagged Latest, and a copied card flashes lavender with a check), and friendlier empty states.
 - The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill. While music or media plays it widens a little and shows moving orange bars on the right instead of the track title. When playback pauses it shrinks back.
 
 ### Removed
