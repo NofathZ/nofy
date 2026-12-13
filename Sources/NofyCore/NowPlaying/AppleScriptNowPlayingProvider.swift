@@ -67,16 +67,11 @@ public final class AppleScriptNowPlayingProvider: NowPlayingProvider {
   }
 
   static func stateScript(bundleID: String, source: NowPlayingSource) -> String {
-    let state: String
+    let state = "player state as text"
     let duration: String
     switch source {
-    case .music:
-      state = "player state as text"
-      duration = "round ((duration of trackRef) * 1000)"
-    case .spotify:
-      state =
-        "(if player state is playing then \"playing\" else if player state is paused then \"paused\" else \"stopped\")"
-      duration = "(duration of trackRef)"
+    case .music: duration = "round ((duration of trackRef) * 1000)"
+    case .spotify: duration = "(duration of trackRef)"
     }
     return """
       if application id "\(bundleID)" is running then
