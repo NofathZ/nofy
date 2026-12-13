@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Nofy now has an app icon. Before, Finder and the Applications folder showed a blank generic icon.
+
 ## [0.2.0] - 2026-12-13
 
 ### Fixed

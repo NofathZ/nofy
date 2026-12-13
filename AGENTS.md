@@ -13,7 +13,7 @@ Repository rules and docs are set up. The package is scaffolded (`Package.swift`
 - Targets: `Nofy` (executable app) and `NofyCore` (library, all testable logic)
 - Tests: Swift Testing (`import Testing`)
 - Lint and format: `swift format` (ships with the toolchain)
-- Packaging: `scripts/build-app.sh` wraps the binary into `build/Nofy.app`, ad hoc signed
+- Packaging: `scripts/build-app.sh` wraps the binary and the app icon into `build/Nofy.app`, ad hoc signed
 - CI: GitHub Actions. `CI` (one macOS job: lint, build, test, package) and `Security` (gitleaks secret scan, blocking; also weekly)
 - Dependency updates: Dependabot, weekly on Monday (Asia/Makassar), for Swift packages and GitHub Actions, PRs into `staging`
 
@@ -28,6 +28,7 @@ Run these from the repository root.
 | Lint | `scripts/lint.sh` |
 | Format | `swift format --in-place --recursive Sources Tests` |
 | Build the .app | `scripts/build-app.sh` |
+| Regenerate the app icon | `swift scripts/make-icon.swift` (`Packaging/AppIcon.svg` → `Packaging/AppIcon.icns`) |
 | Build and launch | `scripts/run.sh` |
 | Clear caches | `scripts/clean-cache.sh` |
 
