@@ -42,7 +42,6 @@ struct HomeView: View {
   private func content(_ widget: HomeWidget) -> some View {
     switch widget {
     case .nowPlaying: NowPlayingWidget(store: services.nowPlaying)
-    case .focus: FocusWidget(timer: services.focus)
     case .clipboard: ClipboardWidget(store: services.clipboard)
     case .shelf: ShelfWidget(store: services.shelf)
     }
@@ -51,7 +50,6 @@ struct HomeView: View {
   private func title(_ widget: HomeWidget) -> String {
     switch widget {
     case .nowPlaying: Strings.tabNowPlaying
-    case .focus: Strings.tabFocus
     case .clipboard: Strings.tabClipboard
     case .shelf: Strings.tabShelf
     }
@@ -94,47 +92,6 @@ private struct NowPlayingWidget: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel(label)
-  }
-}
-
-private struct FocusWidget: View {
-  let timer: FocusTimer
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      TimelineView(.periodic(from: .now, by: 0.25)) { context in
-        Text(
-          timer.justFinished
-            ? Strings.focusDone : FocusFormat.clock(timer.remaining(at: context.date))
-        )
-        .font(.system(size: 30, weight: .semibold).monospacedDigit())
-      }
-      HStack(spacing: 8) {
-        Button(primaryTitle) { if timer.isRunning { timer.pause() } else { timer.start() } }
-          .buttonStyle(.plain)
-          .font(.system(size: 12, weight: .semibold))
-          .padding(.horizontal, 14)
-          .padding(.vertical, 4)
-          .background(Color.white, in: Capsule())
-          .foregroundStyle(Color.black)
-        if timer.isActive || timer.state == .finished {
-          Button(Strings.focusReset) { timer.reset() }
-            .buttonStyle(.plain)
-            .font(.system(size: 12))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
-            .background(Color(white: 0.2), in: Capsule())
-        }
-      }
-    }
-  }
-
-  private var primaryTitle: String {
-    switch timer.state {
-    case .running: Strings.focusPause
-    case .paused: Strings.focusResume
-    case .idle, .finished: Strings.focusStart
-    }
   }
 }
 

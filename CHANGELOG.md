@@ -16,10 +16,9 @@
 
 ### Added
 
-- New look for the expanded island: a larger panel (640 × 288) where each page fills the space and a row of icons along the bottom switches pages (Home, Now Playing, Focus, Shelf, Clipboard). A small arrow at the top right collapses it. Bigger album art, a larger timer and rounder cards.
-- Home page: a first tab with two widgets side by side. Choose from Now Playing, Focus, Clipboard and Shelf for each slot in Settings, or use a preset (Now Playing + Focus, Shelf + Clipboard). Click a widget's title to open its page. A widget whose feature is turned off says so.
+- New look for the expanded island: a larger panel (640 × 288) where each page fills the space and a row of icons along the bottom switches pages (Home, Now Playing, Shelf, Clipboard). A small arrow at the top right collapses it. Bigger album art and rounder cards.
+- Home page: a first tab with two widgets side by side. Choose from Now Playing, Clipboard and Shelf for each slot in Settings, or use a preset (Now Playing + Shelf, Shelf + Clipboard). Click a widget's title to open its page. A widget whose feature is turned off says so.
 - Shelf trays: the Shelf now has named trays (an Inbox that is always there, plus up to 11 more). Drops go into the selected tray; pin a file to keep it at the front and safe from "Clear unpinned files" and from being pushed out when a tray is full (30 files per tray). Add a tray with +, delete or clear it from its right-click menu, rename trays in Settings. Your existing shelf moves into Inbox.
-- Focus timer: a Focus tab with a countdown from 1 minute to 8 hours (15, 25 and 50 minute presets, or a custom length), Start, Pause, Resume and Reset. While it runs, the slim island shows the time left instead of the track title; when it ends the island shows "Done" for a few seconds and plays the system beep (switch the sound off in Settings). The timer keeps correct time even if the Mac sleeps.
 - Nofy appears as a menu bar item with a Quit command (first app skeleton, no island yet).
 - The island: a black pill at the top center of your main display. Hover over it (after a short delay) or click it to expand it; move away to collapse it. It sits flush against the top edge, like a notch. The tabs are Now Playing, Shelf and Clipboard. The island does not take keyboard focus, hides in full-screen apps, and fades instead of springing when Reduce Motion is on.
 - Menu bar item: Show island.

@@ -1,5 +1,7 @@
 # Nofy v2: UI update (Home widgets, Focus timer, Shelf trays)
 
+Status note, 2026-12-13: the Focus timer (page, Home widget, idle pill countdown, its settings) was built and then removed at the owner's request. Mentions of it below are the original proposal, kept as history. Home now has three widgets (Now Playing, Clipboard, Shelf), default Now Playing + Shelf, presets "Now Playing + Shelf" and "Shelf + Clipboard".
+
 Status: **draft, waiting for the owner's approval.** Mockup: board "Panel pages v2" in https://claude.ai/artifact/1pWbSVaqrarMr1ejHTSSr3 (private to the owner's claude.ai account). Inspiration: Notchlet (https://notchlet.rizqiramadhan.dev/), read on 2026-12-13; only its ideas are used, none of its code or assets.
 
 ## Goal

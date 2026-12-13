@@ -42,14 +42,11 @@ struct SettingsView: View {
         }
         .disabled(!settings.homeEnabled)
         HStack {
-          Button(Strings.presetMusicFocus) { settings.apply(.musicAndFocus) }
+          Button(Strings.presetMusicShelf) { settings.apply(.musicAndShelf) }
           Button(Strings.presetShelfClipboard) { settings.apply(.shelfAndClipboard) }
         }
         .disabled(!settings.homeEnabled)
         Toggle(Strings.tabNowPlaying, isOn: $settings.nowPlayingEnabled)
-        Toggle(Strings.tabFocus, isOn: $settings.focusEnabled)
-        Toggle(Strings.settingsFocusSound, isOn: $settings.focusSoundEnabled)
-          .disabled(!settings.focusEnabled)
         Toggle(Strings.tabShelf, isOn: $settings.shelfEnabled)
         Toggle(Strings.tabClipboard, isOn: $settings.clipboardEnabled)
         Toggle(Strings.settingsSaveClipboard, isOn: $settings.saveClipboardHistory)
@@ -89,7 +86,6 @@ struct SettingsView: View {
   private func widgetName(_ widget: HomeWidget) -> String {
     switch widget {
     case .nowPlaying: Strings.tabNowPlaying
-    case .focus: Strings.tabFocus
     case .clipboard: Strings.tabClipboard
     case .shelf: Strings.tabShelf
     }

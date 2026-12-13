@@ -7,7 +7,6 @@ struct AppServices {
   let nowPlaying: NowPlayingStore
   let shelf: ShelfStore
   let clipboard: ClipboardStore
-  let focus: FocusTimer
 
   static func live() -> AppServices {
     let settings = NofyCore.Settings()
@@ -16,10 +15,7 @@ struct AppServices {
       nowPlaying: NowPlayingStore(
         provider: CompositeNowPlayingProvider.standard(), settings: settings),
       shelf: ShelfStore(),
-      clipboard: ClipboardStore(settings: settings),
-      focus: FocusTimer(
-        settings: settings,
-        onFinish: { if settings.focusSoundEnabled { NSSound.beep() } })
+      clipboard: ClipboardStore(settings: settings)
     )
   }
 }

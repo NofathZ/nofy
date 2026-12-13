@@ -41,8 +41,7 @@ struct IslandView: View {
   }
 
   private var mediaActive: Bool {
-    let focus = services.focus
-    guard !focus.isActive, !focus.justFinished, services.settings.nowPlayingEnabled,
+    guard services.settings.nowPlayingEnabled,
       let info = services.nowPlaying.snapshot.info
     else { return false }
     return info.isPlaying
@@ -57,19 +56,8 @@ struct IslandView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
-  @ViewBuilder
   private var idleLabel: some View {
-    let focus = services.focus
-    if focus.justFinished {
-      Text(Strings.focusDone)
-    } else if focus.isActive {
-      TimelineView(.periodic(from: .now, by: 0.25)) { context in
-        Text(FocusFormat.clock(focus.remaining(at: context.date)))
-          .monospacedDigit()
-      }
-    } else {
-      Text("")
-    }
+    Text("")
   }
 
   private func pillShape(radius: CGFloat) -> UnevenRoundedRectangle {
@@ -174,7 +162,6 @@ struct ExpandedView: View {
     switch tab {
     case .home: "house"
     case .nowPlaying: "music.note"
-    case .focus: "timer"
     case .shelf: "tray.full"
     case .clipboard: "doc.on.clipboard"
     }
@@ -188,8 +175,6 @@ struct ExpandedView: View {
       NowPlayingView(store: services.nowPlaying)
     } else if model.visibleTab == .shelf {
       ShelfView(store: services.shelf)
-    } else if model.visibleTab == .focus {
-      FocusView(timer: services.focus)
     } else if model.visibleTab == .clipboard {
       ClipboardView(store: services.clipboard)
     } else if let tab = model.visibleTab {
@@ -207,7 +192,6 @@ struct ExpandedView: View {
     switch tab {
     case .home: Strings.tabHome
     case .nowPlaying: Strings.tabNowPlaying
-    case .focus: Strings.tabFocus
     case .shelf: Strings.tabShelf
     case .clipboard: Strings.tabClipboard
     }
