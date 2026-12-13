@@ -27,6 +27,15 @@ import Testing
   }
 }
 
+@Suite struct EarTests {
+  @Test func earsFitInsideThePanelAndTheIdleHeight() {
+    let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    let frame = IslandGeometry.panelFrame(screenFrame: screen)
+    #expect(IslandMetrics.expandedSize.width + 2 * IslandMetrics.earRadius <= frame.width)
+    #expect(IslandMetrics.earRadius <= IslandMetrics.idleHeight / 2)
+  }
+}
+
 @Suite struct ExpandedPanelTests {
   @Test func expandedPanelMatchesTheV02Design() {
     #expect(IslandMetrics.expandedSize == CGSize(width: 640, height: 288))
