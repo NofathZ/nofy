@@ -30,7 +30,7 @@ Home, Music (was Now Playing), Focus, Shelf, Clipboard. Each page can be switche
 
 - Length from 1 minute to 8 hours: presets 15, 25 and 50 minutes plus a custom length.
 - Start, pause, reset. Time left is computed from a fixed end time, so it stays right if the Mac sleeps or the app is busy.
-- While it runs, the idle pill shows the countdown instead of the track title (a running timer wins over music).
+- While it runs, the idle pill shows the countdown instead of the media look (a running timer wins over music).
 - When it ends: the pill flashes briefly and the system beep plays (setting to turn the sound off). No notification, so no permission.
 - Not in v2: teleprompter, dictation, tasks.
 
@@ -44,7 +44,7 @@ Home, Music (was Now Playing), Focus, Shelf, Clipboard. Each page can be switche
 
 ## Idle pill
 
-130 pt wide (unchanged). Blank when nothing happens; track title while music plays; countdown while the timer runs.
+130 pt wide, blank, when nothing happens. While media plays: 200 pt wide, animated orange bars on the right and nothing on the left, no text (owner's pick, 2026-12-13). Countdown while the timer runs.
 
 ## Privacy and permissions
 

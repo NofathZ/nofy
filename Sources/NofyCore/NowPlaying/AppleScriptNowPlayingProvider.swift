@@ -8,12 +8,7 @@ public final class AppleScriptNowPlayingProvider: NowPlayingProvider {
     self.source = source
   }
 
-  private var bundleID: String {
-    switch source {
-    case .music: "com.apple.Music"
-    case .spotify: "com.spotify.client"
-    }
-  }
+  private var bundleID: String { source.bundleID }
 
   public func snapshot() async -> NowPlayingSnapshot {
     switch AppleScriptRunner.run(Self.stateScript(bundleID: bundleID, source: source)) {

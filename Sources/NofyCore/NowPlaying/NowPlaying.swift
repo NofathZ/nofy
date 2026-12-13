@@ -4,6 +4,13 @@ public enum NowPlayingSource: String, Sendable, CaseIterable {
   case music
   case spotify
 
+  public var bundleID: String {
+    switch self {
+    case .music: "com.apple.Music"
+    case .spotify: "com.spotify.client"
+    }
+  }
+
   public var displayName: String {
     switch self {
     case .music: "Music"
