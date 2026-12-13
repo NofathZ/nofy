@@ -12,14 +12,17 @@ struct IslandView: View {
     let size = IslandGeometry.pillSize(expanded: expanded, media: media)
     let radius = IslandGeometry.cornerRadius(expanded: expanded)
 
+    let ear = IslandMetrics.earRadius
+
     ZStack(alignment: .top) {
-      pillShape(radius: radius)
+      NotchShape(ear: ear, bottomRadius: radius)
         .fill(Color.black)
       content(expanded: expanded)
+        .padding(.horizontal, ear)
     }
-    .frame(width: size.width, height: size.height)
-    .clipShape(pillShape(radius: radius))
-    .contentShape(pillShape(radius: radius))
+    .frame(width: size.width + 2 * ear, height: size.height)
+    .clipShape(NotchShape(ear: ear, bottomRadius: radius))
+    .contentShape(NotchShape(ear: ear, bottomRadius: radius))
     .onHover { model.hoverChanged($0) }
     .dropDestination(for: URL.self) { urls, _ in
       guard services.settings.shelfEnabled else { return false }
@@ -58,16 +61,6 @@ struct IslandView: View {
 
   private var idleLabel: some View {
     Text("")
-  }
-
-  private func pillShape(radius: CGFloat) -> UnevenRoundedRectangle {
-    UnevenRoundedRectangle(
-      topLeadingRadius: 0,
-      bottomLeadingRadius: radius,
-      bottomTrailingRadius: radius,
-      topTrailingRadius: 0,
-      style: .continuous
-    )
   }
 
   @ViewBuilder
