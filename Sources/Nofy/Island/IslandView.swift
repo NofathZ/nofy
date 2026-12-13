@@ -8,7 +8,8 @@ struct IslandView: View {
 
   var body: some View {
     let expanded = model.isExpanded
-    let size = IslandGeometry.pillSize(expanded: expanded)
+    let media = mediaActive
+    let size = IslandGeometry.pillSize(expanded: expanded, media: media)
     let radius = IslandGeometry.cornerRadius(expanded: expanded)
 
     ZStack(alignment: .top) {
@@ -34,19 +35,29 @@ struct IslandView: View {
       reduceMotion ? .easeInOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.25),
       value: expanded
     )
+    .animation(.easeInOut(duration: 0.2), value: media)
     .accessibilityElement(children: .contain)
     .accessibilityLabel(Strings.appName)
   }
 
-  @ViewBuilder
-  private var idleLabel: some View {
-    if services.settings.nowPlayingEnabled, let info = services.nowPlaying.snapshot.info,
-      info.isPlaying
-    {
-      Text(info.title)
-    } else {
-      Text("")
+  private var mediaActive: Bool {
+    guard services.settings.nowPlayingEnabled,
+      let info = services.nowPlaying.snapshot.info
+    else { return false }
+    return info.isPlaying
+  }
+
+  private var mediaIdle: some View {
+    HStack(spacing: 0) {
+      Spacer(minLength: 0)
+      EqualizerBars()
     }
+    .padding(.horizontal, 12)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+
+  private var idleLabel: some View {
+    Text("")
   }
 
   private func pillShape(radius: CGFloat) -> UnevenRoundedRectangle {
@@ -64,6 +75,14 @@ struct IslandView: View {
     if expanded {
       ExpandedView(model: model, services: services)
         .transition(.opacity)
+    } else if mediaActive {
+      Button {
+        model.clicked()
+      } label: {
+        mediaIdle
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(Strings.expandIsland)
     } else {
       Button {
         model.clicked()
@@ -75,6 +94,7 @@ struct IslandView: View {
           .font(.system(size: 12, weight: .medium))
           .foregroundStyle(Color(white: 0.82))
           .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .offset(y: -1)
       }
       .buttonStyle(.plain)
       .accessibilityLabel(Strings.expandIsland)

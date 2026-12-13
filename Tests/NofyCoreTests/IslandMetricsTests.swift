@@ -16,6 +16,17 @@ import Testing
   }
 }
 
+@Suite struct MediaPillTests {
+  @Test func mediaPillIsWiderThanIdleAndSameHeight() {
+    let idle = IslandGeometry.pillSize(expanded: false)
+    let media = IslandGeometry.pillSize(expanded: false, media: true)
+    #expect(media.width == IslandMetrics.mediaWidth)
+    #expect(media.width > idle.width)
+    #expect(media.height == idle.height)
+    #expect(media.width < IslandMetrics.expandedSize.width)
+  }
+}
+
 @Suite struct ExpandedPanelTests {
   @Test func expandedPanelMatchesTheV02Design() {
     #expect(IslandMetrics.expandedSize == CGSize(width: 640, height: 288))

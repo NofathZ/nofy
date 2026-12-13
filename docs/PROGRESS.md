@@ -46,3 +46,4 @@
 - 2026-12-13: V02 panel redesign merged (PR #13). `feat/attached-only-island`: the Floating style and its setting are removed; the island is always attached to the top edge.
 
 - 2026-12-13: `feat/remove-focus-timer`: the Focus timer (tab, Home widget, idle pill countdown, settings) is removed; the owner did not like it. Home defaults are now Now Playing + Shelf.
+- 2026-12-13: Floating style removed (PR #15), Spotify detection fixed (PR #14, BUG-003). `feat/media-idle-pill`: while media plays the idle pill shows moving bars instead of the title.
