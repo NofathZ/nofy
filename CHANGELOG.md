@@ -12,7 +12,6 @@
 - The Now Playing widget on Home is redesigned: bigger title, a round lavender play / pause button, and a waveform that fills as the song plays, with the time played and the length. The waveform shape is decorative (it is made from the title, not from the audio).
 - The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill. While music or media plays it widens a little and shows moving lavender bars on the right instead of the track title. When playback pauses it shrinks back.
 - The island's top corners now flare outward into the menu bar with a small curved "tail" on each side, like a notch, in both the slim and the expanded states.
-- The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill. While music or media plays it widens a little and shows moving orange bars on the right instead of the track title. When playback pauses it shrinks back.
 
 ### Removed
 
