@@ -8,7 +8,7 @@
 
 ### Changed
 
-- The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill until music plays, then it shows the track title (cut off with … if it is long).
+- The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill. While music or media plays it widens a little and shows moving orange bars on the right instead of the track title. When playback pauses it shrinks back.
 
 ### Removed
 
@@ -26,5 +26,5 @@
 - Settings window (menu bar item > Settings…, or ⌘,): which display, expand on hover or click, hover delay, a switch for each feature, keep clipboard history after quitting (off by default), hide in full-screen apps, open at login.
 - Clipboard tab: the last 25 things you copied (text), newest first. Click one to copy it again. It skips passwords and other items apps mark as secret or temporary, keeps the history in memory only (gone when you quit), and never sends it anywhere. Menu bar item: Clipboard history.
 - Shelf tab: drop files on the island (it opens the Shelf by itself while you drag), click a file to open it, drag it out to another app or folder, or remove it with the x. The shelf only remembers where the files are; it never copies them, and files you delete or move disappear from it. Holds up to 30. Menu bar item: Open shelf.
-- Now Playing tab for Music and the Spotify desktop app: title, artist, album art (Music only), progress, and previous / play-pause / next. When music plays, the slim island shows the track title. macOS asks once for permission to control each app (System Settings > Privacy & Security > Automation); without it the tab explains what to allow. YouTube and other browser audio are not supported yet.
+- Now Playing tab for Music and the Spotify desktop app: title, artist, album art (Music only), progress, and previous / play-pause / next. When music plays, the slim island shows moving bars. macOS asks once for permission to control each app (System Settings > Privacy & Security > Automation); without it the tab explains what to allow. YouTube and other browser audio are not supported yet.
 - Repository setup: `CLAUDE.md` and `AGENTS.md` agent rules (adapted from secangkir-kata for a Swift macOS app), this changelog, the bug register (`docs/BUGS.md`), `docs/PROGRESS.md`, `docs/PERMISSIONS.md`, `docs/PRIVATE-APIS.md`, `docs/RELEASING.md`, the `docs/spikes/` folders, a pull request template, the `CI` workflow (lint, build, test, package on macOS), the `Security` workflow (gitleaks secret scan) and Dependabot for Swift packages and GitHub Actions.

@@ -1,10 +1,12 @@
 import CoreGraphics
 
 public enum IslandGeometry {
-  public static func pillSize(expanded: Bool) -> CGSize {
+  public static func pillSize(expanded: Bool, media: Bool = false) -> CGSize {
     expanded
       ? IslandMetrics.expandedSize
-      : CGSize(width: IslandMetrics.idleWidth, height: IslandMetrics.idleHeight)
+      : CGSize(
+        width: media ? IslandMetrics.mediaWidth : IslandMetrics.idleWidth,
+        height: IslandMetrics.idleHeight)
   }
 
   public static func cornerRadius(expanded: Bool) -> CGFloat {
