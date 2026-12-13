@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Spotify was never shown in Now Playing. It now shows the track that is playing in the Spotify desktop app.
+
 ### Changed
 
 - The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill until music plays, then it shows the track title (cut off with … if it is long).

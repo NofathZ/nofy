@@ -175,3 +175,15 @@ func sampleInfo(
     await empty.send(.next)
   }
 }
+
+@MainActor @Suite struct StateScriptTests {
+  @Test func scriptsHaveNoInlineIfExpression() {
+    for (id, source) in [
+      ("com.apple.Music", NowPlayingSource.music), ("com.spotify.client", .spotify),
+    ] {
+      let script = AppleScriptNowPlayingProvider.stateScript(bundleID: id, source: source)
+      #expect(!script.contains("(if "))
+      #expect(script.contains("player state as text"))
+    }
+  }
+}
