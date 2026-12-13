@@ -25,7 +25,8 @@ Branch from `staging`, PR into `staging` (`CLAUDE.md` rule 12). In the task's ow
 2. In the release PR: set the version in `Packaging/Info.plist`, and turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` with an empty `[Unreleased]` above it.
 3. Run the release gate (`CLAUDE.md` rule 14). One failure or one check not run means the release is not ready.
 4. After the merge (each step with the user's go-ahead): `git fetch origin master`, then `git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z: <summary>"` on the merge commit on `master`, then `git push origin vX.Y.Z`.
-5. Move the spike docs of the shipped work to `docs/spikes/done/` and mark them "released vX.Y.Z".
+5. Create the GitHub Release (`CLAUDE.md` rule 15), each step with the user's go-ahead: build `build/Nofy.app` from the tagged commit with the caches cleared, zip it as `Nofy-X.Y.Z.zip`, write `Nofy-X.Y.Z.zip.sha256`, then `gh release create vX.Y.Z Nofy-X.Y.Z.zip Nofy-X.Y.Z.zip.sha256 --title "vX.Y.Z" --notes-file <the CHANGELOG section> --prerelease` (drop `--prerelease` from 1.0.0). Check with `gh release view vX.Y.Z`. The website downloads from here, so a merge without a release is not done.
+6. Move the spike docs of the shipped work to `docs/spikes/done/` and mark them "released vX.Y.Z".
 
 **Tags exist only on `master`.** `git tag --merged origin/master 'v*'` lists what has been released.
 
