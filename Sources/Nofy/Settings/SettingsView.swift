@@ -13,10 +13,6 @@ struct SettingsView: View {
           Text(Strings.displayMain).tag(DisplayChoice.main)
           Text(Strings.displayAll).tag(DisplayChoice.all)
         }
-        Picker(Strings.settingsStyle, selection: $settings.islandStyle) {
-          Text(Strings.styleFloating).tag(IslandStyle.floating)
-          Text(Strings.styleAttached).tag(IslandStyle.attached)
-        }
         Picker(Strings.settingsExpand, selection: $settings.expandTrigger) {
           Text(Strings.expandHover).tag(ExpandTrigger.hover)
           Text(Strings.expandClick).tag(ExpandTrigger.click)

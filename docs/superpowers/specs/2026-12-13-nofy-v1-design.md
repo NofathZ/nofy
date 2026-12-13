@@ -20,12 +20,7 @@ Out of scope for v1: volume and brightness pop-up, focus timer, notifications, c
 
 ## Island style (setting)
 
-| Style | Look | Default |
-| --- | --- | --- |
-| Floating | A few points below the top edge, fully rounded, soft shadow | yes |
-| Attached | Touches the top edge, only the bottom corners rounded, like a notch | no |
-
-Both ship in v1. The setting is in the Settings window and applies immediately.
+Status note, 2026-12-13: the Floating style (a few points below the top edge, fully rounded, soft shadow) and the setting were removed; the owner did not like it. The island is always Attached: it touches the top edge and only the bottom corners are rounded, like a notch.
 
 ## Behaviour
 
@@ -37,14 +32,13 @@ Both ship in v1. The setting is in the Settings window and applies immediately.
 
 ## Settings
 
-Which display; island style; expand on hover or click; hover delay; one switch per feature (Now Playing, Shelf, Clipboard); hide in full-screen apps; open at login. All through one `Settings` store in `NofyCore` backed by `UserDefaults`.
+Which display; expand on hover or click; hover delay; one switch per feature (Now Playing, Shelf, Clipboard); hide in full-screen apps; open at login. All through one `Settings` store in `NofyCore` backed by `UserDefaults`.
 
 ## Sizes (draft numbers, to be fixed in `Sources/NofyCore/Config/`)
 
 | Item | Value |
 | --- | --- |
-| Idle pill, attached | 130 × 28 pt |
-| Idle pill, floating | 130 × 24 pt, 4 pt from the top edge |
+| Idle pill | 130 × 28 pt |
 | Expanded panel | 640 × 288 pt, corner radius 32 (V02 dock design, v2 spec) |
 | Hover delay default | 300 ms |
 

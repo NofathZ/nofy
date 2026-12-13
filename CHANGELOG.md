@@ -10,6 +10,10 @@
 
 - The slim island no longer shows the word "Nofy"; it is a smaller, plain black pill until music plays, then it shows the track title (cut off with … if it is long).
 
+### Removed
+
+- The Floating island style and the Island style setting. The island is always attached to the top edge.
+
 ### Added
 
 - New look for the expanded island: a larger panel (640 × 288) where each page fills the space and a row of icons along the bottom switches pages (Home, Now Playing, Focus, Shelf, Clipboard). A small arrow at the top right collapses it. Bigger album art, a larger timer and rounder cards.
@@ -17,9 +21,9 @@
 - Shelf trays: the Shelf now has named trays (an Inbox that is always there, plus up to 11 more). Drops go into the selected tray; pin a file to keep it at the front and safe from "Clear unpinned files" and from being pushed out when a tray is full (30 files per tray). Add a tray with +, delete or clear it from its right-click menu, rename trays in Settings. Your existing shelf moves into Inbox.
 - Focus timer: a Focus tab with a countdown from 1 minute to 8 hours (15, 25 and 50 minute presets, or a custom length), Start, Pause, Resume and Reset. While it runs, the slim island shows the time left instead of the track title; when it ends the island shows "Done" for a few seconds and plays the system beep (switch the sound off in Settings). The timer keeps correct time even if the Mac sleeps.
 - Nofy appears as a menu bar item with a Quit command (first app skeleton, no island yet).
-- The island: a black pill at the top center of your main display. Hover over it (after a short delay) or click it to expand it; move away to collapse it. It has two looks, Floating (default) and Attached. The tabs are Now Playing, Shelf and Clipboard. The island does not take keyboard focus, hides in full-screen apps, and fades instead of springing when Reduce Motion is on.
+- The island: a black pill at the top center of your main display. Hover over it (after a short delay) or click it to expand it; move away to collapse it. It sits flush against the top edge, like a notch. The tabs are Now Playing, Shelf and Clipboard. The island does not take keyboard focus, hides in full-screen apps, and fades instead of springing when Reduce Motion is on.
 - Menu bar item: Show island.
-- Settings window (menu bar item > Settings…, or ⌘,): which display, island style (Floating or Attached), expand on hover or click, hover delay, a switch for each feature, keep clipboard history after quitting (off by default), hide in full-screen apps, open at login.
+- Settings window (menu bar item > Settings…, or ⌘,): which display, expand on hover or click, hover delay, a switch for each feature, keep clipboard history after quitting (off by default), hide in full-screen apps, open at login.
 - Clipboard tab: the last 25 things you copied (text), newest first. Click one to copy it again. It skips passwords and other items apps mark as secret or temporary, keeps the history in memory only (gone when you quit), and never sends it anywhere. Menu bar item: Clipboard history.
 - Shelf tab: drop files on the island (it opens the Shelf by itself while you drag), click a file to open it, drag it out to another app or folder, or remove it with the x. The shelf only remembers where the files are; it never copies them, and files you delete or move disappear from it. Holds up to 30. Menu bar item: Open shelf.
 - Now Playing tab for Music and the Spotify desktop app: title, artist, album art (Music only), progress, and previous / play-pause / next. When music plays, the slim island shows the track title. macOS asks once for permission to control each app (System Settings > Privacy & Security > Automation); without it the tab explains what to allow. YouTube and other browser audio are not supported yet.

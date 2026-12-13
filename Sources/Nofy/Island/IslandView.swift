@@ -7,20 +7,18 @@ struct IslandView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
-    let style = services.settings.islandStyle
     let expanded = model.isExpanded
-    let size = IslandGeometry.pillSize(expanded: expanded, style: style)
-    let radius = IslandGeometry.cornerRadius(expanded: expanded, style: style)
+    let size = IslandGeometry.pillSize(expanded: expanded)
+    let radius = IslandGeometry.cornerRadius(expanded: expanded)
 
     ZStack(alignment: .top) {
-      pillShape(style: style, radius: radius)
+      pillShape(radius: radius)
         .fill(Color.black)
-        .shadow(color: .black.opacity(style == .floating ? 0.45 : 0), radius: 10, y: 4)
       content(expanded: expanded)
     }
     .frame(width: size.width, height: size.height)
-    .clipShape(pillShape(style: style, radius: radius))
-    .contentShape(pillShape(style: style, radius: radius))
+    .clipShape(pillShape(radius: radius))
+    .contentShape(pillShape(radius: radius))
     .onHover { model.hoverChanged($0) }
     .dropDestination(for: URL.self) { urls, _ in
       guard services.settings.shelfEnabled else { return false }
@@ -31,13 +29,11 @@ struct IslandView: View {
       if targeted { model.show(.shelf) }
     }
     .onTapGesture { model.clicked() }
-    .padding(.top, IslandMetrics.topGap(for: style))
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .animation(
       reduceMotion ? .easeInOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.25),
       value: expanded
     )
-    .animation(.easeInOut(duration: 0.2), value: style)
     .accessibilityElement(children: .contain)
     .accessibilityLabel(Strings.appName)
   }
@@ -61,20 +57,14 @@ struct IslandView: View {
     }
   }
 
-  private func pillShape(style: IslandStyle, radius: CGFloat) -> AnyShape {
-    switch style {
-    case .floating:
-      AnyShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-    case .attached:
-      AnyShape(
-        UnevenRoundedRectangle(
-          topLeadingRadius: 0,
-          bottomLeadingRadius: radius,
-          bottomTrailingRadius: radius,
-          topTrailingRadius: 0,
-          style: .continuous
-        ))
-    }
+  private func pillShape(radius: CGFloat) -> UnevenRoundedRectangle {
+    UnevenRoundedRectangle(
+      topLeadingRadius: 0,
+      bottomLeadingRadius: radius,
+      bottomTrailingRadius: radius,
+      topTrailingRadius: 0,
+      style: .continuous
+    )
   }
 
   @ViewBuilder

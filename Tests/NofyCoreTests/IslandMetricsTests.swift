@@ -4,32 +4,15 @@ import Testing
 @testable import NofyCore
 
 @Suite struct IslandMetricsTests {
-  @Test func floatingIsTheDefaultStyle() {
-    #expect(IslandStyle.default == .floating)
-  }
-
-  @Test func attachedTouchesTheTopEdge() {
-    #expect(IslandMetrics.topGap(for: .attached) == 0)
-    #expect(IslandMetrics.topGap(for: .floating) > 0)
-  }
-
-  @Test func floatingIdleFitsInsideTheMenuBar() {
-    let total = IslandMetrics.topGap(for: .floating) + IslandMetrics.idleHeight(for: .floating)
-    #expect(total <= IslandMetrics.attachedIdleHeight)
-  }
-
-  @Test func styleRoundTripsThroughItsRawValue() {
-    for style in IslandStyle.allCases {
-      #expect(IslandStyle(rawValue: style.rawValue) == style)
-    }
+  @Test func idlePillIsAsTallAsTheMenuBar() {
+    #expect(IslandMetrics.idleHeight == 28)
   }
 }
 
 @Suite struct IdleWidthTests {
   @Test func idlePillIsNarrowerThanTheExpandedPanel() {
     #expect(IslandMetrics.idleWidth < IslandMetrics.expandedSize.width / 2)
-    #expect(
-      IslandGeometry.pillSize(expanded: false, style: .floating).width == IslandMetrics.idleWidth)
+    #expect(IslandGeometry.pillSize(expanded: false).width == IslandMetrics.idleWidth)
   }
 }
 
@@ -41,12 +24,8 @@ import Testing
 
   @Test func panelFrameFitsTheExpandedPillWithShadowRoom() {
     let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
-    for style in IslandStyle.allCases {
-      let frame = IslandGeometry.panelFrame(screenFrame: screen, style: style)
-      #expect(frame.width >= IslandMetrics.expandedSize.width + 2 * IslandMetrics.shadowPadding)
-      #expect(
-        frame.height
-          >= IslandMetrics.expandedSize.height + IslandMetrics.topGap(for: style))
-    }
+    let frame = IslandGeometry.panelFrame(screenFrame: screen)
+    #expect(frame.width >= IslandMetrics.expandedSize.width + 2 * IslandMetrics.shadowPadding)
+    #expect(frame.height >= IslandMetrics.expandedSize.height)
   }
 }
