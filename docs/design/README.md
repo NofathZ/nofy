@@ -17,7 +17,7 @@ Full scope: `docs/superpowers/specs/2026-12-13-nofy-v1-design.md`.
 
 ## v2 (proposed, 2026-12-13)
 
-Home page with two widgets, Focus timer, Shelf trays and the V02 bottom-dock layout (the owner's pick of ten directions): see `docs/superpowers/specs/2026-12-13-nofy-v2-ui-update.md` and the "Panel pages v2" board of the canvas above.
+Home page with two widgets, Shelf trays and the V02 bottom-dock layout (the owner's pick of ten directions): see `docs/superpowers/specs/2026-12-13-nofy-v2-ui-update.md` and the "Panel pages v2" board of the canvas above.
 
 ## Open
 

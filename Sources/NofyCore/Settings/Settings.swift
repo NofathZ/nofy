@@ -14,7 +14,6 @@ public enum DisplayChoice: String, CaseIterable, Sendable {
 public enum IslandTab: String, CaseIterable, Sendable, Identifiable {
   case home
   case nowPlaying
-  case focus
   case shelf
   case clipboard
 
@@ -23,7 +22,6 @@ public enum IslandTab: String, CaseIterable, Sendable, Identifiable {
 
 public enum HomeWidget: String, CaseIterable, Sendable, Identifiable {
   case nowPlaying
-  case focus
   case clipboard
   case shelf
 
@@ -32,7 +30,6 @@ public enum HomeWidget: String, CaseIterable, Sendable, Identifiable {
   public var tab: IslandTab {
     switch self {
     case .nowPlaying: .nowPlaying
-    case .focus: .focus
     case .clipboard: .clipboard
     case .shelf: .shelf
     }
@@ -40,14 +37,14 @@ public enum HomeWidget: String, CaseIterable, Sendable, Identifiable {
 }
 
 public enum HomePreset: String, CaseIterable, Sendable, Identifiable {
-  case musicAndFocus
+  case musicAndShelf
   case shelfAndClipboard
 
   public var id: String { rawValue }
 
   public var widgets: (HomeWidget, HomeWidget) {
     switch self {
-    case .musicAndFocus: (.nowPlaying, .focus)
+    case .musicAndShelf: (.nowPlaying, .shelf)
     case .shelfAndClipboard: (.shelf, .clipboard)
     }
   }
@@ -66,12 +63,9 @@ public final class Settings {
     static let hideInFullScreen = "hideInFullScreen"
     static let openAtLogin = "openAtLogin"
     static let saveClipboardHistory = "saveClipboardHistory"
-    static let focusEnabled = "focusEnabled"
     static let homeEnabled = "homeEnabled"
     static let homeLeft = "homeLeftWidget"
     static let homeRight = "homeRightWidget"
-    static let focusSoundEnabled = "focusSoundEnabled"
-    static let focusDurationSeconds = "focusDurationSeconds"
   }
 
   @ObservationIgnored private let defaults: UserDefaults
@@ -106,15 +100,6 @@ public final class Settings {
   public private(set) var homeRight: HomeWidget {
     didSet { defaults.set(homeRight.rawValue, forKey: Key.homeRight) }
   }
-  public var focusEnabled: Bool {
-    didSet { defaults.set(focusEnabled, forKey: Key.focusEnabled) }
-  }
-  public var focusSoundEnabled: Bool {
-    didSet { defaults.set(focusSoundEnabled, forKey: Key.focusSoundEnabled) }
-  }
-  public var focusDurationSeconds: Int {
-    didSet { defaults.set(focusDurationSeconds, forKey: Key.focusDurationSeconds) }
-  }
   public var saveClipboardHistory: Bool {
     didSet { defaults.set(saveClipboardHistory, forKey: Key.saveClipboardHistory) }
   }
@@ -139,15 +124,10 @@ public final class Settings {
     homeEnabled = defaults.object(forKey: Key.homeEnabled) as? Bool ?? true
     let left =
       defaults.string(forKey: Key.homeLeft).flatMap(HomeWidget.init(rawValue:)) ?? .nowPlaying
-    var right = defaults.string(forKey: Key.homeRight).flatMap(HomeWidget.init(rawValue:)) ?? .focus
-    if right == left { right = HomeWidget.allCases.first { $0 != left } ?? .focus }
+    var right = defaults.string(forKey: Key.homeRight).flatMap(HomeWidget.init(rawValue:)) ?? .shelf
+    if right == left { right = HomeWidget.allCases.first { $0 != left } ?? .shelf }
     homeLeft = left
     homeRight = right
-    focusEnabled = defaults.object(forKey: Key.focusEnabled) as? Bool ?? true
-    focusSoundEnabled = defaults.object(forKey: Key.focusSoundEnabled) as? Bool ?? true
-    let savedFocus = defaults.object(forKey: Key.focusDurationSeconds) as? Int
-    focusDurationSeconds = min(
-      max(savedFocus ?? FocusLimits.defaultSeconds, FocusLimits.minSeconds), FocusLimits.maxSeconds)
     saveClipboardHistory = defaults.object(forKey: Key.saveClipboardHistory) as? Bool ?? false
   }
 
@@ -181,7 +161,6 @@ public final class Settings {
     switch tab {
     case .home: homeEnabled
     case .nowPlaying: nowPlayingEnabled
-    case .focus: focusEnabled
     case .shelf: shelfEnabled
     case .clipboard: clipboardEnabled
     }

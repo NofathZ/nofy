@@ -34,7 +34,7 @@
 1. **Owner testing of everything on a real screen** (nothing below was checked by eye; see each PR's "Not checked"): the island on the external display, hover and click expand, Floating vs Attached, Reduce Motion, full-screen hiding, Now Playing with Music (and Spotify once installed; its script is unverified), Shelf drop and drag-out, Clipboard list, Settings window, open at login.
 2. **Approve the design doc** in `docs/superpowers/specs/` (draft since 2026-12-13) and answer its open questions (idle behaviour, clipboard size).
 3. Fix what testing finds (record each in `docs/BUGS.md`), then the release PR `staging` → `master` (`docs/RELEASING.md`, the release gate in `CLAUDE.md` rule 14).
-4. **v2 testing:** same list as item 1 plus the Focus timer, shelf trays (rename in Settings), Home widgets and presets, and the dock.
+4. **v2 testing:** same list as item 1 plus shelf trays (rename in Settings), Home widgets and presets, and the dock.
 5. Install Spotify and verify the Spotify script; decide on browser media (YouTube) later.
 
 ## Later
@@ -44,3 +44,5 @@
 - Signing with a Developer ID and notarization, if Nofy is shared
 
 - 2026-12-13: V02 panel redesign merged (PR #13). `feat/attached-only-island`: the Floating style and its setting are removed; the island is always attached to the top edge.
+
+- 2026-12-13: `feat/remove-focus-timer`: the Focus timer (tab, Home widget, idle pill countdown, settings) is removed; the owner did not like it. Home defaults are now Now Playing + Shelf.

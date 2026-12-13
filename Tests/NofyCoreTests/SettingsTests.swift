@@ -20,10 +20,7 @@ import Testing
     #expect(settings.hideInFullScreen)
     #expect(!settings.openAtLogin)
     #expect(!settings.saveClipboardHistory)
-    #expect(settings.focusEnabled)
-    #expect(settings.focusSoundEnabled)
-    #expect(settings.focusDurationSeconds == 25 * 60)
-    #expect(settings.enabledTabs == [.home, .nowPlaying, .focus, .shelf, .clipboard])
+    #expect(settings.enabledTabs == [.home, .nowPlaying, .shelf, .clipboard])
   }
 
   @Test func changesPersist() {
@@ -33,7 +30,7 @@ import Testing
     first.shelfEnabled = false
     let second = Settings(defaults: defaults)
     #expect(second.expandTrigger == .click)
-    #expect(second.enabledTabs == [.home, .nowPlaying, .focus, .clipboard])
+    #expect(second.enabledTabs == [.home, .nowPlaying, .clipboard])
   }
 }
 
@@ -43,10 +40,10 @@ import Testing
     Settings(defaults: defaults ?? UserDefaults(suiteName: "nofy-tests-\(UUID().uuidString)")!)
   }
 
-  @Test func defaultsAreNowPlayingAndFocus() {
+  @Test func defaultsAreNowPlayingAndShelf() {
     let settings = makeSettings()
     #expect(settings.homeLeft == .nowPlaying)
-    #expect(settings.homeRight == .focus)
+    #expect(settings.homeRight == .shelf)
     #expect(settings.homeEnabled)
   }
 
@@ -54,18 +51,18 @@ import Testing
     let settings = makeSettings()
     settings.setHomeWidgets(left: .shelf, right: .shelf)
     #expect(settings.homeLeft != settings.homeRight)
-    settings.setHomeLeft(.focus)
-    #expect(settings.homeLeft == .focus)
-    #expect(settings.homeRight != .focus)
+    settings.setHomeLeft(.clipboard)
+    #expect(settings.homeLeft == .clipboard)
+    #expect(settings.homeRight != .clipboard)
   }
 
   @Test func pickingTheOtherSlotsWidgetSwapsThem() {
     let settings = makeSettings()
-    settings.setHomeLeft(.focus)
-    #expect(settings.homeLeft == .focus)
+    settings.setHomeLeft(.shelf)
+    #expect(settings.homeLeft == .shelf)
     #expect(settings.homeRight == .nowPlaying)
-    settings.setHomeRight(.focus)
-    #expect(settings.homeRight == .focus)
+    settings.setHomeRight(.shelf)
+    #expect(settings.homeRight == .shelf)
     #expect(settings.homeLeft == .nowPlaying)
   }
 
@@ -88,8 +85,8 @@ import Testing
 
   @Test func aWidgetIsUnavailableWhenItsFeatureIsOff() {
     let settings = makeSettings()
-    settings.focusEnabled = false
-    #expect(!settings.isAvailable(.focus))
+    settings.clipboardEnabled = false
+    #expect(!settings.isAvailable(.clipboard))
     #expect(settings.isAvailable(.shelf))
   }
 }
