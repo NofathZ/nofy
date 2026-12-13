@@ -55,3 +55,4 @@
 - 2026-12-13: `feat/notch-ears`: the top corners of the island flare outward with a curved tail.
 
 - 2026-12-13: Release 0.2.0 prepared (`chore/release-0.2.0`): version bump and dated changelog section. The `staging` → `master` release PR follows.
+- 2026-12-13: Release 0.2.1 prepared (`chore/release-0.2.1`): version bump and dated changelog section (the app icon fix). The `staging` → `master` release PR follows.
