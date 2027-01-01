@@ -18,6 +18,7 @@ import Testing
     #expect(settings.hoverDelayMilliseconds == 300)
     #expect(settings.displayChoice == .main)
     #expect(settings.hideInFullScreen)
+    #expect(settings.browserMediaEnabled)
     #expect(!settings.openAtLogin)
     #expect(!settings.saveClipboardHistory)
     #expect(settings.enabledTabs == [.home, .nowPlaying, .shelf, .clipboard])
@@ -28,7 +29,9 @@ import Testing
     let first = Settings(defaults: defaults)
     first.expandTrigger = .click
     first.shelfEnabled = false
+    first.browserMediaEnabled = false
     let second = Settings(defaults: defaults)
+    #expect(!second.browserMediaEnabled)
     #expect(second.expandTrigger == .click)
     #expect(second.enabledTabs == [.home, .nowPlaying, .clipboard])
   }

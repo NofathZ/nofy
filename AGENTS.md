@@ -10,10 +10,10 @@ Repository rules and docs are set up. The package is scaffolded (`Package.swift`
 
 - Swift 6, SwiftUI + AppKit, macOS 14 or later, Apple silicon
 - Swift Package Manager; no Xcode project (the machine has the Command Line Tools only)
-- Targets: `Nofy` (executable app) and `NofyCore` (library, all testable logic)
+- Targets: `Nofy` (executable app), `NofyCore` (library, all testable logic) and `NofyMediaBridge` (a small C dynamic library, the only code that touches the private MediaRemote framework; it is loaded into Apple's perl, never linked into the app)
 - Tests: Swift Testing (`import Testing`)
 - Lint and format: `swift format` (ships with the toolchain)
-- Packaging: `scripts/build-app.sh` wraps the binary and the app icon into `build/Nofy.app`, ad hoc signed
+- Packaging: `scripts/build-app.sh` wraps the binary, the app icon and `libNofyMediaBridge.dylib` (in `Contents/Frameworks/`) into `build/Nofy.app`, ad hoc signed
 - CI: GitHub Actions. `CI` (one macOS job: lint, build, test, package) and `Security` (gitleaks secret scan, blocking; also weekly)
 - Dependency updates: Dependabot, weekly on Monday (Asia/Makassar), for Swift packages and GitHub Actions, PRs into `staging`
 

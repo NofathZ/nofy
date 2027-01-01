@@ -17,4 +17,7 @@ extension IslandMetrics {
 
 extension IslandMetrics {
   public static let nowPlayingPollInterval: Duration = .seconds(1)
+  /// How many more times to ask for a track's artwork when the first try came back empty (a
+  /// browser can publish the title a moment before the image).
+  public static let artworkRetries = 3
 }

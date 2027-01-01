@@ -58,6 +58,7 @@ public final class Settings {
     static let hoverDelayMilliseconds = "hoverDelayMilliseconds"
     static let displayChoice = "displayChoice"
     static let nowPlayingEnabled = "nowPlayingEnabled"
+    static let browserMediaEnabled = "browserMediaEnabled"
     static let shelfEnabled = "shelfEnabled"
     static let clipboardEnabled = "clipboardEnabled"
     static let hideInFullScreen = "hideInFullScreen"
@@ -81,6 +82,9 @@ public final class Settings {
   }
   public var nowPlayingEnabled: Bool {
     didSet { defaults.set(nowPlayingEnabled, forKey: Key.nowPlayingEnabled) }
+  }
+  public var browserMediaEnabled: Bool {
+    didSet { defaults.set(browserMediaEnabled, forKey: Key.browserMediaEnabled) }
   }
   public var shelfEnabled: Bool {
     didSet { defaults.set(shelfEnabled, forKey: Key.shelfEnabled) }
@@ -117,6 +121,7 @@ public final class Settings {
     displayChoice =
       defaults.string(forKey: Key.displayChoice).flatMap(DisplayChoice.init(rawValue:)) ?? .main
     nowPlayingEnabled = defaults.object(forKey: Key.nowPlayingEnabled) as? Bool ?? true
+    browserMediaEnabled = defaults.object(forKey: Key.browserMediaEnabled) as? Bool ?? true
     shelfEnabled = defaults.object(forKey: Key.shelfEnabled) as? Bool ?? true
     clipboardEnabled = defaults.object(forKey: Key.clipboardEnabled) as? Bool ?? true
     hideInFullScreen = defaults.object(forKey: Key.hideInFullScreen) as? Bool ?? true

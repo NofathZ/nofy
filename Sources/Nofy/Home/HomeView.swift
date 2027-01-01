@@ -63,7 +63,7 @@ private struct NowPlayingWidget: View {
     if let info = store.snapshot.info {
       VStack(alignment: .leading, spacing: 12) {
         HStack(spacing: 12) {
-          TrackArtwork(data: store.artwork, source: info.source, size: 64)
+          TrackArtwork(data: store.artwork, bundleID: info.appBundleID, size: 64)
           VStack(alignment: .leading, spacing: 2) {
             Text(info.title).font(.system(size: 16, weight: .bold)).lineLimit(1)
             Text(info.artist).font(.system(size: 12)).foregroundStyle(Color(white: 0.65))

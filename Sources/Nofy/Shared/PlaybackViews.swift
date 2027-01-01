@@ -57,7 +57,7 @@ struct AccentPlayButton: View {
 
 struct TrackArtwork: View {
   let data: Data?
-  let source: NowPlayingSource
+  let bundleID: String
   let size: CGFloat
 
   var body: some View {
@@ -81,7 +81,8 @@ struct TrackArtwork: View {
   }
 
   private var appIcon: NSImage? {
-    guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: source.bundleID)
+    guard !bundleID.isEmpty,
+      let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
     else { return nil }
     return NSWorkspace.shared.icon(forFile: url.path)
   }
