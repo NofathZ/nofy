@@ -10,7 +10,7 @@ enum Strings {
   static let tabShelf = "Shelf"
   static let tabClipboard = "Clipboard"
   static let comingSoon = "Coming soon"
-  static let nowPlayingNothing = "Nothing is playing in Music or Spotify"
+  static let nowPlayingNothing = "Nothing is playing"
   static func nowPlayingDenied(_ app: String) -> String {
     "Allow Nofy to control \(app) in System Settings > Privacy & Security > Automation"
   }
@@ -58,6 +58,9 @@ enum Strings {
   static let settingsSaveClipboard = "Keep clipboard history after quitting"
   static let settingsSaveClipboardNote =
     "Off by default. When on, copied text is saved on this Mac in Nofy's preferences."
+  static let settingsBrowserMedia = "Show media from browsers and other apps"
+  static let settingsBrowserMediaNote =
+    "Reads what macOS lists as playing, such as a YouTube tab. Uses an undocumented system interface that a macOS update can break; Music and Spotify keep working either way."
   static let settingsHideFullScreen = "Hide in full-screen apps"
   static let settingsOpenAtLogin = "Open at login"
   static func settingsLoginFailed(_ reason: String) -> String {

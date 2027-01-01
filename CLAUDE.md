@@ -10,13 +10,14 @@ Dependencies point one way: `Nofy` (app target) → `NofyCore` (library). `NofyC
 
 - Window, panel and SwiftUI view code → `Sources/Nofy/`. A view used by one feature lives in that feature's folder; used by several → `Sources/Nofy/Shared/`.
 - Models, services and logic that can be tested without a screen → `Sources/NofyCore/`.
+- Code that calls a private Apple API directly → its own target, like `Sources/NofyMediaBridge/`, never `NofyCore` or `Nofy`.
 - A value used in two or more files, or a policy number (a delay, a size, a limit, a timeout), goes in `Sources/NofyCore/Config/`. A value private to one type stays in that type.
 
 ## Single sources of truth
 
 - **Policy numbers** (hover delay, clipboard history size, HUD duration, island sizes) → `Sources/NofyCore/Config/`.
 - **Settings** → one `Settings` store in `NofyCore` backed by `UserDefaults`. Views read and write settings only through it.
-- **Now Playing** → one `NowPlayingProvider` protocol in `NofyCore`. Every source (AppleScript for Music/Spotify, any private framework) is one implementation behind it.
+- **Now Playing** → one `NowPlayingProvider` protocol in `NofyCore`. Every source is one implementation behind it: AppleScript for Music and Spotify, and `SystemNowPlayingProvider` for the system's Now Playing (browsers and other apps) through `Sources/NofyMediaBridge`, which is the private MediaRemote framework (see `docs/PRIVATE-APIS.md`). The composite tries Music and Spotify first and the system source last.
 - **Private or undocumented Apple APIs** → isolated in a single file per API behind a protocol, with a documented fallback, and listed in `docs/PRIVATE-APIS.md`. Never call one from a view.
 - **Permissions** (Accessibility, Automation/Apple Events) → `docs/PERMISSIONS.md`: which feature needs which permission, and what the app does without it.
 - **User-facing text** → `Sources/Nofy/Shared/Strings.swift`. English only for now.

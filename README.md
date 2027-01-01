@@ -4,7 +4,7 @@ A Dynamic Island–style pill for Macs **without a notch**: Mac mini, Mac Studio
 
 Planned for the first version:
 
-- **Now Playing:** track, artwork and playback controls
+- **Now Playing:** track, artwork and playback controls for Music, Spotify and whatever a browser is playing
 - **Shelf:** drop files on the island to keep them handy
 - **Clipboard:** your recent copies, one click to copy again
 

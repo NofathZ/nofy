@@ -47,6 +47,11 @@ struct SettingsView: View {
         }
         .disabled(!settings.homeEnabled)
         Toggle(Strings.tabNowPlaying, isOn: $settings.nowPlayingEnabled)
+        Toggle(Strings.settingsBrowserMedia, isOn: $settings.browserMediaEnabled)
+          .disabled(!settings.nowPlayingEnabled)
+        Text(Strings.settingsBrowserMediaNote)
+          .font(.caption)
+          .foregroundStyle(.secondary)
         Toggle(Strings.tabShelf, isOn: $settings.shelfEnabled)
         Toggle(Strings.tabClipboard, isOn: $settings.clipboardEnabled)
         Toggle(Strings.settingsSaveClipboard, isOn: $settings.saveClipboardHistory)

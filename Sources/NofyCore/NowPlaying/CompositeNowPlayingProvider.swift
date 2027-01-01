@@ -9,9 +9,16 @@ public final class CompositeNowPlayingProvider: NowPlayingProvider {
     self.providers = providers
   }
 
-  public static func standard() -> CompositeNowPlayingProvider {
-    CompositeNowPlayingProvider(
-      providers: NowPlayingSource.allCases.map { AppleScriptNowPlayingProvider(source: $0) })
+  /// Music and Spotify first (documented AppleScript, with artwork), then the system's Now
+  /// Playing for everything else, such as a browser tab.
+  public static func standard(settings: Settings, bridgeLibrary: URL?)
+    -> CompositeNowPlayingProvider
+  {
+    var providers: [any NowPlayingProvider] = NowPlayingSource.scriptable.map {
+      AppleScriptNowPlayingProvider(source: $0)
+    }
+    providers.append(SystemNowPlayingProvider.standard(library: bridgeLibrary, settings: settings))
+    return CompositeNowPlayingProvider(providers: providers)
   }
 
   public func snapshot() async -> NowPlayingSnapshot {
