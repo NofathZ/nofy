@@ -56,5 +56,5 @@
 
 - 2026-12-13: Release 0.2.0 prepared (`chore/release-0.2.0`): version bump and dated changelog section. The `staging` → `master` release PR follows.
 - 2026-12-13: Release 0.2.1 prepared (`chore/release-0.2.1`): version bump and dated changelog section (the app icon fix). The `staging` → `master` release PR follows.
-- 2027-01-01: `feat/browser-now-playing`: Now Playing also shows what a browser (or any app that publishes to macOS Now Playing) plays. `NofyMediaBridge` (C, private MediaRemote) runs inside Apple's perl; `SystemNowPlayingProvider` reads it behind `NowPlayingProvider`, last in the composite. Settings switch added. Spike: `docs/spikes/in-progress/now-playing-source.md`; API entry: `docs/PRIVATE-APIS.md`.
+- 2027-01-01: `feat/browser-now-playing`: Now Playing also shows what a browser (or any app that publishes to macOS Now Playing) plays. `NofyMediaBridge` (C, private MediaRemote) runs inside Apple's perl; `SystemNowPlayingProvider` reads it behind `NowPlayingProvider`, last in the composite. Settings switch added. Spike: `docs/spikes/done/now-playing-source.md`; API entry: `docs/PRIVATE-APIS.md`.
 - 2027-01-01: Browser media merged (PR #27). Release 0.3.0 prepared (`chore/release-0.3.0`): version bump and dated changelog section. The `staging` → `master` release PR follows.

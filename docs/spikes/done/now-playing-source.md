@@ -1,5 +1,7 @@
 # Spike: Now Playing source on macOS 27.2
 
+**Status: released v0.3.0.**
+
 ## Question
 
 Which source can read the current track (title, artist, artwork, position) and send play / pause / next / previous on macOS 27.2, without breaking the rules in `CLAUDE.md`?
