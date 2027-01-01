@@ -49,5 +49,5 @@ Nothing leaves the Mac; no network code. Clipboard history skips items marked co
 ## Open questions
 
 1. Idle: stay visible but slim (drawn in the mockup), or hide completely when nothing is happening?
-2. Now Playing source on macOS 27.2: private MediaRemote or AppleScript for Music and Spotify. Decided by the spike in `docs/spikes/todo/now-playing-source.md`. (2027-01-01 status note: the spike now lives in `docs/spikes/in-progress/now-playing-source.md`; v1 shipped AppleScript for Music and Spotify, and `feat/browser-now-playing` adds the system source through MediaRemote, see `docs/PRIVATE-APIS.md`.)
+2. Now Playing source on macOS 27.2: private MediaRemote or AppleScript for Music and Spotify. Decided by the spike in `docs/spikes/todo/now-playing-source.md`. (2027-01-01 status note: the spike now lives in `docs/spikes/done/now-playing-source.md`; v1 shipped AppleScript for Music and Spotify, and `feat/browser-now-playing` adds the system source through MediaRemote, see `docs/PRIVATE-APIS.md`.)
 3. Clipboard history size and the setting for saving it to disk.
