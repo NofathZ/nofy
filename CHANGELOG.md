@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
 ### Added
 
 - Now Playing shows what a browser is playing, such as a YouTube tab, and other apps that tell macOS what they play. The tile shows the video or track's picture (the browser's icon when there is none), and play / pause / next / previous control it. Music and Spotify still take priority when they are playing. There is a new switch in Settings, "Show media from browsers and other apps", if you would rather not use it.
