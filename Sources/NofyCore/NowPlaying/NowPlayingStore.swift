@@ -12,6 +12,7 @@ public final class NowPlayingStore {
   @ObservationIgnored private let interval: Duration
   @ObservationIgnored private var task: Task<Void, Never>?
   @ObservationIgnored private var artworkKey: String?
+  @ObservationIgnored private var artworkRetriesLeft = 0
 
   public init(
     provider: any NowPlayingProvider, settings: Settings,
@@ -54,6 +55,10 @@ public final class NowPlayingStore {
     }
     if info.artworkKey != artworkKey {
       artworkKey = info.artworkKey
+      artworkRetriesLeft = IslandMetrics.artworkRetries
+      artwork = await provider.artwork()
+    } else if artwork == nil, artworkRetriesLeft > 0 {
+      artworkRetriesLeft -= 1
       artwork = await provider.artwork()
     }
   }

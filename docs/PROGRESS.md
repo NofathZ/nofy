@@ -35,7 +35,7 @@
 2. **Approve the design doc** in `docs/superpowers/specs/` (draft since 2026-12-13) and answer its open questions (idle behaviour, clipboard size).
 3. Fix what testing finds (record each in `docs/BUGS.md`), then the release PR `staging` → `master` (`docs/RELEASING.md`, the release gate in `CLAUDE.md` rule 14).
 4. **v2 testing:** same list as item 1 plus shelf trays (rename in Settings), Home widgets and presets, and the dock.
-5. Install Spotify and verify the Spotify script; decide on browser media (YouTube) later.
+5. Install Spotify and verify the Spotify script. Browser media: `feat/browser-now-playing` (see the 2027-01-01 entry below); check it in Safari, Chrome and Firefox too.
 
 ## Later
 
@@ -56,3 +56,5 @@
 
 - 2026-12-13: Release 0.2.0 prepared (`chore/release-0.2.0`): version bump and dated changelog section. The `staging` → `master` release PR follows.
 - 2026-12-13: Release 0.2.1 prepared (`chore/release-0.2.1`): version bump and dated changelog section (the app icon fix). The `staging` → `master` release PR follows.
+- 2027-01-01: `feat/browser-now-playing`: Now Playing also shows what a browser (or any app that publishes to macOS Now Playing) plays. `NofyMediaBridge` (C, private MediaRemote) runs inside Apple's perl; `SystemNowPlayingProvider` reads it behind `NowPlayingProvider`, last in the composite. Settings switch added. Spike: `docs/spikes/in-progress/now-playing-source.md`; API entry: `docs/PRIVATE-APIS.md`.
+- 2027-01-01: Browser media merged (PR #27). Release 0.3.0 prepared (`chore/release-0.3.0`): version bump and dated changelog section. The `staging` → `master` release PR follows.

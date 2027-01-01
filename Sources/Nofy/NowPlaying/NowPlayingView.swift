@@ -27,7 +27,7 @@ struct NowPlayingView: View {
   private func playing(_ info: NowPlayingInfo) -> some View {
     VStack(spacing: 18) {
       HStack(spacing: 18) {
-        TrackArtwork(data: store.artwork, source: info.source, size: 96)
+        TrackArtwork(data: store.artwork, bundleID: info.appBundleID, size: 96)
         VStack(alignment: .leading, spacing: 3) {
           Text(info.title).font(.system(size: 22, weight: .bold)).lineLimit(1)
           Text("\(info.artist) · \(info.source.displayName)")

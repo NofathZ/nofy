@@ -67,6 +67,7 @@ public final class AppleScriptNowPlayingProvider: NowPlayingProvider {
     switch source {
     case .music: duration = "round ((duration of trackRef) * 1000)"
     case .spotify: duration = "(duration of trackRef)"
+    case .system: duration = "0"  // not scriptable; SystemNowPlayingProvider reads this source
     }
     return """
       if application id "\(bundleID)" is running then
